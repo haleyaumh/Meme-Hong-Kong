@@ -30,6 +30,7 @@ h1{font:600 clamp(48px,8vw,112px)/.92 'Space Grotesk';letter-spacing:-.075em;mar
 .hudbox{background:rgba(255,255,255,.9);border:1px solid #ddd;padding:12px 15px;backdrop-filter:blur(10px)}
 #roomname{font:600 13px 'Space Grotesk';letter-spacing:.08em;text-transform:uppercase}
 #roomsub{font-size:10px;color:#888;margin-top:4px;letter-spacing:.08em}
+#zone-nav{position:fixed;z-index:6;top:84px;left:50%;transform:translateX(-50%);display:none;gap:6px;background:rgba(255,255,255,.92);border:1px solid #ddd;padding:6px;backdrop-filter:blur(10px)}#zone-nav button{border:0;background:transparent;padding:9px 12px;font:600 10px 'DM Sans';letter-spacing:.06em;color:#555;cursor:pointer}#zone-nav button:hover,#zone-nav button.active{background:#171717;color:#fff}
 #controls{position:fixed;z-index:4;right:24px;bottom:22px;background:rgba(255,255,255,.9);border:1px solid #ddd;padding:12px 15px;font-size:10px;color:#777;line-height:1.8;display:none}
 #prompt{position:fixed;z-index:5;left:50%;bottom:95px;transform:translateX(-50%);background:#171717;color:white;padding:11px 16px;font-size:11px;letter-spacing:.06em;opacity:0;transition:opacity .2s;pointer-events:none}
 #prompt.show{opacity:1}
@@ -64,7 +65,7 @@ h1{font:600 clamp(48px,8vw,112px)/.92 'Space Grotesk';letter-spacing:-.075em;mar
  <div class="intro-art"><div class="art-grid"><div class="art-tile"><small>01 / INCONGRUITY</small><b>WAIT.<br>WHAT?</b></div><div class="art-tile"><small>02 / RELIEF</small><b>LAUGH<br>IT OFF.</b></div><div class="art-tile"><small>03 / BELONGING</small><b>YOU HAD<br>TO BE THERE.</b></div><div class="art-tile"><small>HK / INTERNET CULTURE</small><b>同我<br>笑啦。</b></div></div></div>
 </section>
 <div id="hud"><div class="hudbox"><div id="roomname">WELCOME</div><div id="roomsub">Explore at your own pace</div></div></div>
-<div id="controls">W A S D&nbsp; MOVE<br>MOUSE&nbsp; LOOK (CLICK TO CAPTURE)<br>E / CLICK&nbsp; INTERACT<br>ESC&nbsp; RELEASE MOUSE</div>
+<nav id="zone-nav"><button data-zone="0">01 INCONGRUITY</button><button data-zone="16">02 RELIEF</button><button data-zone="32">03 BELONGING</button><button data-zone="48">04 WORKSHOP</button></nav><div id="controls">W / S&nbsp; FORWARD / BACK<br>A / D&nbsp; LEFT / RIGHT (NEXT ROOMS →)<br>MOUSE&nbsp; LOOK · E / CLICK&nbsp; INTERACT<br>ZONE BUTTONS&nbsp; JUMP TO A ROOM</div>
 <div id="crosshair"></div><div id="prompt">CLICK TO EXPLORE</div>
 <div id="modal"><div class="modal-card"><button class="close" id="close">×</button><div class="modal-kicker" id="mkicker">INTERACTIVE EXHIBIT</div><h2 id="mtitle">Exhibit title</h2><p id="mbody"></p><div id="mactions"></div></div></div>
 <div id="toast"></div>
@@ -140,10 +141,27 @@ exhibit(29,-6,'YOU HAD TO BE THERE','SHARED MEMORY','References that need a back
 exhibit(35,-6,'IN THE KNOW','IN-GROUP LANGUAGE','Who gets the joke?','insider','Memes can create belonging, but they can also exclude. If you do not recognise the person, phrase or event, the humour may remain opaque. This room asks who is included in the laughter.');
 exhibit(32,5,'A HONG KONG MOOD','COLLECTIVE IDENTITY','Humour as cultural shorthand','identity','A meme can become a shorthand for shared frustrations, affection and everyday life. It does not represent everyone, but it can reveal how a community sees itself.');
 // Archival-image displays: original meme imagery and contextual Hong Kong street photography.
-photoFrame('https://media1.tenor.com/m/cmLdzBkqQnEAAAAd/jacky-cheung-eat-shit.gif',0,2.05,-6.78,2.1,1.18,'旺角卡門 · 食屎啦你');
-photoFrame('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85',16,2.05,-6.78,2.1,1.18,'HONG KONG · EVERYDAY SCENES');
-photoFrame('https://images.unsplash.com/photo-1513415564515-763d91423bdd?auto=format&fit=crop&w=900&q=85',32,2.05,-6.78,2.1,1.18,'SHARED PLACES / SHARED MEMORY');
-photoFrame('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85',48,2.05,-6.78,2.1,1.18,'THE MEME WORKSHOP');
+photoFrame('https://media1.tenor.com/m/cmLdzBkqQnEAAAAd/jacky-cheung-eat-shit.gif',0,2.05,-5.72,2.1,1.18,'旺角卡門 · 食屎啦你');
+photoFrame('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85',16,2.05,-5.72,2.1,1.18,'HONG KONG · EVERYDAY SCENES');
+photoFrame('https://images.unsplash.com/photo-1513415564515-763d91423bdd?auto=format&fit=crop&w=900&q=85',32,2.05,-5.72,2.1,1.18,'SHARED PLACES / SHARED MEMORY');
+photoFrame('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85',48,2.05,-5.72,2.1,1.18,'THE MEME WORKSHOP');
+
+// Physical workshop objects: photo booth, oversized sound keys, postcard dispenser and souvenir plinths.
+function station(x,z,w,d,height=.85){box(x,height/2,z,w,height,d,white);box(x,.08,z,w+.08,.12,d+.08,dark)}
+function clickable(mesh,id,title,tag,desc){mesh.userData={id,title,tag,desc};interactives.push(mesh);return mesh}
+station(44,0,2.7,2.1,1.05);
+box(44,2.05,0,2.55,2.0,.16,dark);
+box(44,2.05,.10,2.32,1.76,.08,white);
+box(44,2.08,.16,.12,.12,.12,dark);
+clickable(box(44,1.1,1.12,2.2,.22,.12,grey),'booth','KEY YOURSELF','PHOTO BOOTH','Step into the booth, choose a meme caption and pose for a photo-style moment.');
+station(49,0,2.8,2.1,.85);
+for(let i=0;i<6;i++){const k=box(47.95+i*.42,1.02,.02,.34,.22,.34,i%2?grey:white);clickable(k,'keys','PRESS PLAY','SOUND KEYCAPS','Press a keycap to hear a different Cantonese meme-inspired sound.')}
+station(44,4,2.4,1.8,.9);
+box(44,1.35,3.15,1.65,.48,.10,grey);
+clickable(box(44,1.45,3.0,.65,.55,.22,white),'postcard','TAKE ONE','POSTCARD DISPENSER','Dispense a random meme postcard.');
+station(50.5,4,3.0,1.8,.9);
+for(let i=0;i<3;i++){const item=box(49.65+i*.82,1.25,3.9,.62,.58,.62,i===1?grey:white);clickable(item,'shop','TAKE IT HOME','SOUVENIR SHOP','Browse keycap keyrings, postcards and exhibition souvenirs.')}
+
 // workshop installations
 function stand(x,z,w,d){box(x,.55,z,w,1.1,d,white);box(x,.08,z,w+.1,.12,d+.1,dark)}
 exhibit(45,-5,'KEY YOURSELF','MEME PHOTO BOOTH','Step into a familiar scene','booth','Choose a meme mood, pose for the camera and make a playful portrait. This demo uses a local preview rather than uploading or storing your image.', 'booth');
@@ -154,6 +172,12 @@ label('MEME HONG KONG',48,3.3,6.88,5,.48,40,'#171717','#fafaf8');
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let hovered=null;
 const roomData=[{x:0,n:'01 / INCONGRUITY',s:'When expectations collide'},{x:16,n:'02 / RELIEF',s:'Humour as a release'},{x:32,n:'03 / SOCIAL IDENTITY & BELONGING',s:'Shared references, shared laughter'},{x:48,n:'04 / MEME WORKSHOP',s:'Interactive installations & souvenirs'}];
 function roomAt(){let x=camera.position.x;return roomData.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a)}
+document.querySelectorAll('#zone-nav button').forEach(btn=>btn.addEventListener('click',()=>{
+  camera.position.set(Number(btn.dataset.zone),1.65,0);yaw=0;pitch=0;camera.rotation.set(0,0,0);
+  if(document.pointerLockElement)document.exitPointerLock();
+  toast('Entered '+roomData.find(r=>r.x===Number(btn.dataset.zone)).n);
+}));
+
 function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
 function modal(title,body,kicker='INTERACTIVE EXHIBIT',buttons=[]){document.querySelector('#mtitle').textContent=title;document.querySelector('#mbody').textContent=body;document.querySelector('#mkicker').textContent=kicker;const a=document.querySelector('#mactions');a.innerHTML='';buttons.forEach(b=>{const el=document.createElement('button');el.className='modal-action '+(b.secondary?'secondary':'');el.textContent=b.label;el.onclick=b.fn;a.append(el)});document.querySelector('#modal').classList.add('open')}
 document.querySelector('#close').onclick=()=>document.querySelector('#modal').classList.remove('open');
@@ -179,10 +203,10 @@ renderer.domElement.addEventListener('click',()=>{
 });
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;document.querySelector('#prompt').classList.toggle('show',!locked&&!document.querySelector('#intro').classList.contains('hidden')===false)});
 let yaw=0,pitch=0;document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.002;pitch-=e.movementY*.002;pitch=Math.max(-1.1,Math.min(1.1,pitch));camera.rotation.set(pitch,yaw,0,'YXZ')});
-document.querySelector('#enter').onclick=()=>{document.querySelector('#intro').classList.add('hidden');document.querySelector('#hud').style.display='flex';document.querySelector('#controls').style.display='block';document.querySelector('#crosshair').style.display='block';renderer.domElement.requestPointerLock();toast('WASD to move · Mouse to look · E or click an exhibit')};
+document.querySelector('#enter').onclick=()=>{document.querySelector('#intro').classList.add('hidden');document.querySelector('#hud').style.display='flex';document.querySelector('#controls').style.display='block';document.querySelector('#zone-nav').style.display='flex';document.querySelector('#crosshair').style.display='block';renderer.domElement.requestPointerLock();toast('WASD to move · Mouse to look · E or click an exhibit')};
 document.querySelectorAll('#mobile button').forEach(b=>{b.addEventListener('touchstart',e=>{e.preventDefault();keys[b.dataset.move]=true});b.addEventListener('touchend',()=>keys[b.dataset.move]=false)});
 const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const speed=4.3;let move=new THREE.Vector3();if(keys.KeyW||keys.forward)move.add(forward);if(keys.KeyS||keys.back)move.sub(forward);if(keys.KeyD||keys.right)move.add(right);if(keys.KeyA||keys.left)move.sub(right);if(move.length())camera.position.addScaledVector(move.normalize(),speed*dt);
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const speed=5.2;let move=new THREE.Vector3();if(keys.KeyW||keys.forward)move.add(forward);if(keys.KeyS||keys.back)move.sub(forward);if(keys.KeyD||keys.right)move.add(right);if(keys.KeyA||keys.left)move.sub(right);if(move.length())camera.position.addScaledVector(move.normalize(),speed*dt);
 camera.position.x=THREE.MathUtils.clamp(camera.position.x,-5.8,53.8);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-5.8,5.8);camera.position.y=1.65;
 const r=roomAt();document.querySelector('#roomname').textContent=r.n;document.querySelector('#roomsub').textContent=r.s;
 ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactives,false);hovered=hits.length?hits[0].object:null;document.querySelector('#prompt').classList.toggle('show',!!hovered&&!locked);if(hovered&&locked)document.querySelector('#prompt').textContent='CLICK TO EXPLORE';
