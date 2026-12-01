@@ -264,110 +264,126 @@ for(let i=0;i<5;i++){
 }
 
 
-/* FLAGSHIP MAKE & TAKE STUDIO: differentiated activity stations and a clockwise visitor journey. */
-const makerWall=new THREE.MeshStandardMaterial({color:0xf2e9e2,roughness:.9}),metal=new THREE.MeshStandardMaterial({color:0xaaa39c,metalness:.65,roughness:.35}),fabric=new THREE.MeshStandardMaterial({color:0x292522,roughness:.98}),paper=new THREE.MeshStandardMaterial({color:0xf8f4ee,roughness:.95}),wood=new THREE.MeshStandardMaterial({color:0xb5a294,roughness:.86});
-function stationBoard(x,y,z,w,num,title,sub){cube(x,y,z,w,.94,.12,makerWall);textPlane(num+'  /  '+title,x,y+.18,z+.07,w-.18,.38,29,'#171717','#f2e9e2','center');textPlane(sub,x,y-.27,z+.07,w-.22,.22,16,'#625b55','#f2e9e2','center');}
-function floorStep(txt,x,z){const c=document.createElement('canvas');c.width=800;c.height=150;const g=c.getContext('2d');g.fillStyle='#d9d0c8';g.fillRect(0,0,800,150);g.fillStyle='#554c45';g.font='600 38px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,400,75);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.55),new THREE.MeshBasicMaterial({map:t}));m.rotation.x=-Math.PI/2;m.position.set(x,.11,z);scene.add(m);}
-function sampleCard(x,y,z,txt){cube(x,y,z,.56,.72,.055,paper);textPlane(txt,x,y,z+.03,.49,.56,14,'#292522','#f8f4ee','center');}
-cube(54,3.78,-.15,13.1,.12,.16,metal);
-for(const x of [47.8,60.2])cube(x,2.05,-.15,.08,3.4,.08,metal);
-textPlane('MAKE & TAKE  /  THE MEME STUDIO',54,3.34,-.05,11.8,.48,36,'#171717','#f6eee9','center');
-textPlane('CREATE IT  →  PLAY IT  →  PRINT IT  →  TAKE IT HOME',54,2.81,-.05,10.8,.25,18,'#625b55','#f6eee9','center');
-floorStep('01  CREATE A MEME',48.5,-4.65);floorStep('02  PRESS & LISTEN',55,-4.65);floorStep('03  PRINT A POSTCARD',48.8,5.85);floorStep('04  BROWSE THE SHOP',56,5.85);
-// Photobooth: framed portal, real curtain panels, overhead rail, ring light and styling counter.
-cube(46.9,2,-1.15,.16,3.8,4.2,makerWall);cube(51.2,2,-1.15,.16,3.8,4.2,makerWall);cube(49.05,3.88,-1.15,4.25,.14,4.2,white);
-for(const x of [47.3,50.8]){cube(x,1.95,-1.15,.34,3.5,.18,fabric);for(let j=0;j<7;j++)cube(x+(x<49?.1:-.1),1.95,-2.9+j*.55,.07,3.45,.05,fabric);}
-cube(49.05,3.56,-1.15,2.7,.08,.16,metal);
-for(let i=0;i<3;i++){const l=new THREE.SpotLight(0xffe6d8,13,6,.55,.65,1);l.position.set(48.2+i*.85,3.4,-.2);l.target.position.set(49,1.5,-1.2);scene.add(l,l.target);}
-stationBoard(48.9,3.35,-3.34,4.1,'01','MEME PHOTOBOOTH','Step in. Choose a frame. Become the meme.');
-cube(49,1.05,-3.95,2.5,.12,.9,white);cube(49,1.15,-4.25,2.3,.08,.22,metal);
-for(let i=0;i<3;i++)sampleCard(47.95+i*.75,1.48,-4.2,['POSE','CAPTION','SHARE'][i]);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(.48,.055,12,48),white);ring.position.set(51.1,2.15,-.2);scene.add(ring);const ringLight=new THREE.PointLight(0xffe7d8,4,4);ringLight.position.set(51.1,2.15,-.2);scene.add(ringLight);
-for(let i=0;i<3;i++){const x=51.75,y=2.9-i*.72;cube(x,y,-2.8,1,.58,.06,screenFrame);cube(x,y,-2.755,.9,.48,.025,[blush,plaster,wallmat][i]);textPlane(['CLASSIC TV','REACTION FACE','YOUR OWN LINE'][i],x,y,-2.73,.82,.23,13,'#302a26','#eee5df','center');}
-// Sound keycap console: raised, individually lit keys, headphone stand and clear listening instructions.
-stationBoard(55.1,3.35,-3.34,5,'02','MEME KEYCAP SOUND BAR','Press a key. Hear the phrase. Collect your favourite sound.');
-cube(55.1,1.03,-2.05,5,.22,1.45,white);cube(55.1,1.17,-2.05,4.86,.08,1.32,plaster);
-for(let i=0;i<5;i++){const x=53.15+i*.97;cube(x,1.46,-2.05,.78,.34,.82,i%2?blush:white);cube(x,1.65,-2.05,.68,.06,.72,white);textPlane(['食屎啦你','痴線㗎？','頂唔順','當心','係咁先'][i],x,1.69,-1.63,.68,.25,17,'#171717','#f8f4ee','center');const led=new THREE.Mesh(new THREE.SphereGeometry(.045,12,8),new THREE.MeshStandardMaterial({color:0xd5b9a5,emissive:0x8a5b3b,emissiveIntensity:.5}));led.position.set(x,1.78,-2.42);scene.add(led);}
-const hp=new THREE.Mesh(new THREE.TorusGeometry(.38,.07,12,32,Math.PI),screenFrame);hp.position.set(57.8,2,-1.5);hp.rotation.z=Math.PI;scene.add(hp);for(const x of [57.45,58.15])cube(x,1.78,-1.5,.2,.42,.18,screenFrame);cube(58.2,1.25,-1.5,.75,.12,.65,metal);textPlane('LISTEN HERE',58.2,2.48,-1.45,1.55,.25,16,'#171717','#f2e9e2','center');
-// Postcard print counter, sample racks and take-one slot.
-stationBoard(48.8,3.35,6.72,4.4,'03','RANDOM MEME POSTCARDS','One press. One surprise. Take a piece of Hong Kong home.');
-cube(48.8,1.02,4.25,3.8,.2,1.2,white);cube(48.8,1.15,4.25,3.6,.08,1.08,plaster);cube(48.8,1.05,3.63,1.2,.18,.12,screenFrame);textPlane('TAKE ONE',48.8,1.48,3.59,1.1,.22,16,'#171717','#e9e4de','center');
-for(let i=0;i<4;i++){const x=47.55+i*.82;const rack=cube(x,1.85,5.02,.65,1,.07,new THREE.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.3}));rack.rotation.x=-.12;sampleCard(x,1.82,4.96,['OLD TV','NEW JOKE','HK LIFE','GOOD LAUGH'][i]);}
-for(let i=0;i<3;i++){const x=51.2+i*.65;cube(x,1.65,5.02,.48,.72,.055,screenFrame);sampleCard(x,1.65,4.98,['A','B','C'][i]);}
-// Souvenir shop: tiered shelving, keyrings, postcard stock, tote bags and checkout counter.
-stationBoard(56,3.35,6.72,4.5,'04','MEME HONG KONG SOUVENIR SHOP','Keep the reference. Share the laugh.');
-for(let level=0;level<2;level++){cube(55.6,1.05+level*.67,4.95+level*.3,3.5,.1,.55,white);cube(55.6,1.17+level*.67,4.72+level*.3,3.5,.035,.045,metal);}
-for(let i=0;i<5;i++){const x=54.25+i*.66;sampleCard(x,1.42,4.58,['HK','笑','MEME','喂','OK'][i]);}
-for(let i=0;i<4;i++){const x=54.55+i*.72;const r=new THREE.Mesh(new THREE.TorusGeometry(.13,.025,8,24),metal);r.position.set(x,2.15,5.05);scene.add(r);cube(x,1.88,5.05,.28,.28,.12,i%2?white:blush);}
-function tote(x,y,z){cube(x,y,z,.65,.72,.12,paper);const h=new THREE.Mesh(new THREE.TorusGeometry(.19,.025,8,24,Math.PI),metal);h.position.set(x,y+.4,z);scene.add(h);textPlane('MEME HK',x,y,z+.066,.48,.3,15,'#171717','#f8f4ee','center');}tote(58,2.05,5.05);tote(59,2.05,5.05);
-cube(58.1,.62,3.15,3.3,1.05,1.15,white);cube(58.1,1.18,3.15,3.18,.08,1.05,trim);textPlane('CHECKOUT  /  THANK YOU',58.1,1.5,2.55,2.7,.24,16,'#171717','#f2e9e2','center');
-// Visitor participation wall: visitors leave a short memory or phrase before exiting.
-cube(60.9,2.15,-1,.12,2.8,4,wood);textPlane('WHAT IS YOUR HONG KONG MEME?',60.82,2.55,-1,3.55,1.05,25,'#171717','#f4ece5','center');
-for(let i=0;i<8;i++){const x=59.65+(i%4)*.78,y=1.05+Math.floor(i/4)*.82;const n=cube(x,y,-.88,.58,.48,.06,[paper,blush,plaster][i%3]);n.rotation.z=i%2?-.07:.06;textPlane(['笑死','好熟悉','我明呀','童年回憶','頂唔順','真係香港','識笑先識','輪到你'][i],x,y,-.84,.49,.2,12,'#39322d','#f8f1e9','center');}
-// Acoustic ceiling rafts, warm spotlights and communal making table distinguish this room from the theory galleries.
-for(let i=0;i<4;i++){cube(48.5+i*3.7,3.94,1,2.7,.09,1.25,blush);const l=new THREE.PointLight(0xffe4d3,5,9);l.position.set(48.5+i*3.7,3.35,1);scene.add(l);}
-cube(53.5,.58,1.55,4,1,1.65,white);cube(53.5,1.12,1.55,3.9,.08,1.55,wood);
-for(const x of [52,55])for(const z of [.95,2.15])cube(x,.27,z,.12,.55,.12,metal);
-for(let i=0;i<4;i++){cube(52.25+i*.82,1.22,1.35,.54,.06,.46,paper);textPlane(['MAKE','MIX','PRINT','SHARE'][i],52.25+i*.82,1.28,1.59,.45,.16,12,'#51463e','#f7f1eb','center');}
-
-
-/* VISUAL PASS: replace the monochrome placeholder feel with legible, colourful, usable-looking equipment. */
-const coral=new THREE.MeshStandardMaterial({color:0xe36d54,roughness:.65});
-const teal=new THREE.MeshStandardMaterial({color:0x287c78,roughness:.55});
-const yellow=new THREE.MeshStandardMaterial({color:0xf0c45a,roughness:.7});
-const navy=new THREE.MeshStandardMaterial({color:0x25364a,roughness:.6});
-const chrome=new THREE.MeshStandardMaterial({color:0xb9c4c8,metalness:.8,roughness:.22});
-const ledMat=new THREE.MeshStandardMaterial({color:0x67e0bb,emissive:0x1d8e70,emissiveIntensity:1.4});
-function screenPanel(x,y,z,w,h,lines,bg='#24364a',fg='#ffffff'){
- const c=document.createElement('canvas');c.width=900;c.height=600;const g=c.getContext('2d');
- g.fillStyle=bg;g.fillRect(0,0,900,600);g.fillStyle=fg;g.textAlign='center';g.font='bold 58px Arial';g.fillText(lines[0],450,110);
- g.font='42px Arial';lines.slice(1).forEach((t,i)=>g.fillText(t,450,210+i*76));
- g.fillStyle='#e36d54';g.fillRect(90,475,720,62);g.fillStyle='#fff';g.font='bold 34px Arial';g.fillText('TAP TO START',450,518);
+/* ZONE 04 — MAKE & TAKE STUDIO
+   A deliberately composed, hands-on workshop: four distinct stations around a shared making table.
+   All equipment is a visual prototype; interactions are available in the exhibition UI. */
+const makerWall=new THREE.MeshStandardMaterial({color:0xf4eee8,roughness:.88});
+const metal=new THREE.MeshStandardMaterial({color:0xb8c2c5,metalness:.72,roughness:.28});
+const fabric=new THREE.MeshStandardMaterial({color:0x202b38,roughness:.96});
+const paper=new THREE.MeshStandardMaterial({color:0xfffaf2,roughness:.94});
+const wood=new THREE.MeshStandardMaterial({color:0xb58d70,roughness:.82});
+const coral=new THREE.MeshStandardMaterial({color:0xe36d54,roughness:.62});
+const teal=new THREE.MeshStandardMaterial({color:0x287c78,roughness:.56});
+const yellow=new THREE.MeshStandardMaterial({color:0xf0c45a,roughness:.68});
+const navy=new THREE.MeshStandardMaterial({color:0x25364a,roughness:.58});
+const ledMat=new THREE.MeshStandardMaterial({color:0x67e0bb,emissive:0x1d8e70,emissiveIntensity:1.5});
+function studioScreen(x,y,z,w,h,lines,bg='#25364a',fg='#ffffff',faceFront=true){
+ const c=document.createElement('canvas');c.width=1000;c.height=620;const g=c.getContext('2d');
+ g.fillStyle=bg;g.fillRect(0,0,1000,620);
+ g.fillStyle=fg;g.textAlign='center';g.font='700 58px Arial';g.fillText(lines[0]||'',500,112);
+ g.font='42px Arial';lines.slice(1).forEach((line,i)=>g.fillText(line,500,215+i*72));
+ g.fillStyle='#e36d54';g.fillRect(115,500,770,66);g.fillStyle='#fff';g.font='700 34px Arial';g.fillText('TAP TO START',500,545);
  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
- const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));m.position.set(x,y,z);scene.add(m);return m;
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
+ m.position.set(x,y,z);if(!faceFront)m.rotation.y=Math.PI;scene.add(m);return m;
 }
-function clickableStation(x,y,z,w,h,d,id,title,description){
- const hit=cube(x,y,z,w,h,d,new THREE.MeshBasicMaterial({transparent:true,opacity:0.001,depthWrite:false}));
+function studioHeader(x,z,w,num,title,sub){
+ cube(x,3.28,z,w,.92,.14,makerWall);
+ textPlane(num+'  /  '+title,x,3.43,z+.075,w-.2,.34,30,'#171717','#f4eee8','center');
+ textPlane(sub,x,3.08,z+.075,w-.2,.22,22,'#625b55','#f4eee8','center');
+}
+function studioHit(x,y,z,w,h,d,id,title,description){
+ const hit=cube(x,y,z,w,h,d,new THREE.MeshBasicMaterial({transparent:true,opacity:.001,depthWrite:false}));
  hit.userData={id,title,tag:'MAKE & TAKE INTERACTIVE',description};interactives.push(hit);return hit;
 }
-// Photo booth: saturated photo-set surround, lit frame, touchscreen, preview monitor and numbered controls.
-cube(49.05,2,-1.18,3.85,3.5,.12,navy);
-cube(49.05,2,-1.095,3.45,3.15,.035,coral);
-cube(49.05,2,-1.06,3.12,2.86,.03,fabric);
-for(const x of [47.35,50.75]){cube(x,2,-.98,.12,3.3,.12,yellow);cube(x,3.68,-.98,.16,.16,.16,ledMat);}
-cube(49.05,3.82,-1.0,3.5,.14,.18,chrome);
-screenPanel(49.05,2.45,-.88,2.05,1.28,['MEME CAMERA','CHOOSE YOUR SCENE','ADD A CAPTION'],'#25364a');
-cube(49.05,1.05,-.55,2.65,.16,.75,navy);
-for(let i=0;i<3;i++){cube(48.25+i*.8,1.18,-.52,.58,.16,.45,[coral,yellow,teal][i]);textPlane(['SCENE','POSE','PRINT'][i],48.25+i*.8,1.29,-.28,.5,.18,13,'#ffffff',['#b84f3d','#967022','#236b67'][i],'center');}
-clickableStation(49.05,2.1,-.72,2.9,2.6,.35,'booth','Meme Photobooth','Choose a scene, pose for your meme portrait and generate a caption. This prototype offers a guided photo-booth interaction; camera capture is not yet connected.');
-// Keycap console: black mechanical keyboard deck, colourful key switches, legends and a sound-level display.
-cube(55.05,1.12,-2.02,5.15,.28,1.55,navy);
-cube(55.05,1.28,-2.02,4.95,.06,1.38,chrome);
-screenPanel(55.05,2.42,-2.02,3.8,.9,['HK MEME SOUND LAB','PRESS ANY KEY','VOLUME  ▰ ▰ ▰ ▱'],'#17232d');
-for(let i=0;i<5;i++){const x=53.15+i*.95;cube(x,1.58,-2.02,.78,.34,.78,[coral,yellow,teal,blush,coral][i]);cube(x,1.77,-2.02,.7,.07,.7,white);textPlane(['食屎啦你','痴線㗎？','頂唔順','當心呀','係咁先'][i],x,1.81,-1.65,.66,.22,15,'#202020','#fffaf4','center');const led=new THREE.Mesh(new THREE.SphereGeometry(.055,12,8),ledMat);led.position.set(x,1.9,-2.4);scene.add(led);}
-clickableStation(55.05,1.65,-1.45,5.2,1.5,1.2,'keys','Meme Keycap Sound Bar','Press one of the Cantonese meme keycaps to hear its sound cue. Try each key and compare the different tones.');
-// Postcard machine: coloured cabinet, screen, dispense slot, illuminated button and output tray.
-cube(48.8,1.55,4.05,2.35,2.35,.85,teal);
-cube(48.8,2.55,3.59,1.95,.95,.06,navy);
-screenPanel(48.8,2.55,3.55,1.7,.78,['POSTCARD-O-MATIC','A RANDOM HK MEME','ONE CARD, PLEASE'],'#203b43');
-cube(48.8,1.55,3.52,1.2,.35,.1,navy);
-cube(48.8,1.62,3.43,.9,.12,.08,coral);
-const dispenseBtn=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.12,32),yellow);dispenseBtn.rotation.x=Math.PI/2;dispenseBtn.position.set(49.72,1.65,3.48);scene.add(dispenseBtn);
-cube(48.8,.68,4.45,2.8,.14,1.15,chrome);cube(48.8,.78,4.1,2.2,.08,.55,paper);
-clickableStation(48.8,1.65,3.42,2.5,2.5,.9,'postcard','Random Meme Postcard Dispenser','Press DISPENSE to receive a randomly selected Hong Kong meme postcard. Each card has a different phrase.');
-// Retail wall: bright pegboard, product shelves, hanging tote bags, keychains and checkout terminal.
-cube(56.8,2.25,6.35,5.4,2.8,.16,navy);
-for(let i=0;i<6;i++)for(let j=0;j<3;j++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),chrome);dot.position.set(54.5+i*.9,1.25+j*.78,6.24);scene.add(dot);}
-for(let row=0;row<2;row++){cube(56.7,1.25+row*.88,5.82,4.9,.12,.75,wood);for(let i=0;i<5;i++){const x=54.75+i*.96;cube(x,1.58+row*.88,5.68,.48,.56,.12,[coral,yellow,teal,blush,white][i]);textPlane(['HK','笑','MEME','喂','OK'][i],x,1.58+row*.88,5.75,.4,.3,19,'#202020','#fffaf4','center');}}
-for(let i=0;i<3;i++){cube(54.7+i*1.25,2.75,5.7,.72,.9,.08,[coral,teal,yellow][i]);cube(54.7+i*1.25,3.28,5.7,.38,.08,.08,chrome);}
-cube(59.4,.78,3.2,2.7,1.25,1.05,navy);cube(59.4,1.45,3.2,2.35,.08,.8,chrome);screenPanel(59.4,1.9,2.72,1.55,.72,['MEME HK SHOP','SCAN / PAY','THANK YOU!'],'#25364a');
-clickableStation(57.2,1.8,5.95,5.8,2.6,.8,'shop','MEME HONG KONG Souvenir Shop','Browse the exhibition merchandise: keycap keyrings, postcards, tote bags and small keepsakes.');
-// Colour-coded wayfinding and a community response wall make the workshop feel active and populated.
-textPlane('MAKE  /  PLAY  /  PRINT  /  TAKE HOME',54,3.15,-6.82,10,.38,25,'#ffffff','#287c78','center');
-cube(61.5,2.0,-1.0,.12,3.2,4.2,teal);
-textPlane('LEAVE YOUR\nMEME MEMORY',61.42,2.45,-.95,3.8,1.15,27,'#ffffff','#287c78','center');
-for(let i=0;i<6;i++){const x=59.9+(i%3)*.85,y=1.0+Math.floor(i/3)*.85;cube(x,y,-.85,.66,.55,.08,[yellow,coral,paper,teal,blush,white][i]);}
-
+function productTile(x,y,z,label,mat=paper){
+ cube(x,y,z,.58,.68,.12,mat);textPlane(label,x,y,z+.07,.5,.48,30,'#222222','#fffaf2','center');
+}
+function floorStep(label,x,z,mat=paper){
+ cube(x,.105,z,3.1,.035,.7,mat);
+ textPlane(label,x,.14,z+.025,2.9,.28,30,'#3b332e','#fffaf2','center');
+}
+// A vivid entrance canopy and large, readable workshop identity.
+cube(54,3.86,-.05,13.5,.12,.18,metal);
+for(const x of [47.6,60.4])cube(x,2.05,-.05,.09,3.5,.09,metal);
+textPlane('MAKE & TAKE  /  THE MEME STUDIO',54,3.48,-.16,11.8,.48,38,'#171717','#f4eee8','center');
+textPlane('CREATE IT  →  PLAY IT  →  PRINT IT  →  TAKE IT HOME',54,2.91,-.16,10.8,.28,26,'#625b55','#f4eee8','center');
+// The four stations are numbered in a clockwise route with a shared central workbench.
+floorStep('01  CREATE A MEME',48.8,-4.55,coral);
+floorStep('02  PRESS & LISTEN',55.1,-4.55,teal);
+floorStep('03  PRINT A POSTCARD',48.8,5.65,yellow);
+floorStep('04  BROWSE THE SHOP',56.8,5.65,navy);
+// 01 — Photobooth: enclosed mini set, curtain, illuminated frame, ring light, preview and control shelf.
+studioHeader(48.75,-6.25,4.55,'01','MEME PHOTOBOOTH','STEP IN · PICK A SCENE · BECOME THE MEME');
+cube(48.75,2,-1.55,4.05,3.45,.18,navy);
+cube(48.75,2,-1.43,3.7,3.15,.055,coral);
+cube(48.75,2,-1.39,3.4,2.88,.04,fabric);
+for(const x of [46.95,50.55]){cube(x,2,-1.28,.13,3.15,.14,yellow);cube(x,3.62,-1.28,.18,.18,.18,ledMat);}
+cube(48.75,3.7,-1.28,3.75,.14,.18,metal);
+for(let i=0;i<5;i++)cube(47.35+i*.7,2,-1.31,.045,2.8,.07,fabric);
+const boothRing=new THREE.Mesh(new THREE.TorusGeometry(.58,.075,14,48),white);boothRing.position.set(50.2,2.18,-.82);scene.add(boothRing);
+const boothGlow=new THREE.PointLight(0xffe6ce,5,5);boothGlow.position.set(50.2,2.18,-.65);scene.add(boothGlow);
+cube(48.75,.22,-1.3,3.3,.22,2.55,navy);
+cube(48.75,1.05,-.35,2.55,.15,.72,navy);
+studioScreen(48.75,2.55,-1.22,2.15,1.12,['MEME CAMERA','CHOOSE YOUR SCENE','ADD YOUR CAPTION'],'#1e2d40');
+for(let i=0;i<3;i++){cube(47.95+i*.8,1.19,-.31,.62,.17,.48,[coral,yellow,teal][i]);textPlane(['SCENE','POSE','PRINT'][i],47.95+i*.8,1.31,-.055,.54,.2,28,'#ffffff',['#b84f3d','#967022','#236b67'][i],'center');}
+studioHit(48.75,2.05,-.9,3.45,2.8,.55,'booth','Meme Photobooth','Choose a scene, pose for your meme portrait and generate a Cantonese caption. In this prototype, the booth interaction creates a caption prompt; live camera capture and image saving are not connected.');
+// 02 — Sound lab: mechanical keyboard deck, individually coloured raised keycaps, headphone hook and waveform screen.
+studioHeader(55.2,-6.25,5.2,'02','HK MEME SOUND LAB','PRESS A KEY · HEAR THE PHRASE · FIND YOUR SOUND');
+cube(55.2,1.02,-1.7,5.25,.28,1.85,navy);
+cube(55.2,1.19,-1.7,5.05,.07,1.65,metal);
+studioScreen(55.2,2.55,-1.7,4.05,1.0,['HK MEME SOUND LAB','TAP A KEY TO PLAY','VOLUME  ▰ ▰ ▰ ▱'],'#17232d');
+const keyLabels=['食屎啦你','痴線㗎？','頂唔順','當心呀','係咁先','笑死我','講多次'];
+for(let i=0;i<7;i++){
+ const x=52.65+i*.85,mat=[coral,yellow,teal,white,coral,yellow,teal][i];
+ cube(x,1.48,-1.7,.68,.34,.78,mat);cube(x,1.67,-1.7,.61,.07,.7,paper);
+ textPlane(keyLabels[i],x,1.71,-1.29,.58,.22,24,'#202020','#fffaf2','center');
+ const led=new THREE.Mesh(new THREE.SphereGeometry(.05,12,8),ledMat);led.position.set(x,1.81,-2.12);scene.add(led);
+}
+const headphoneBand=new THREE.Mesh(new THREE.TorusGeometry(.38,.065,12,32,Math.PI),navy);headphoneBand.position.set(58.2,2.0,-.6);headphoneBand.rotation.z=Math.PI;scene.add(headphoneBand);
+for(const x of [57.84,58.56])cube(x,1.78,-.6,.19,.4,.16,coral);
+textPlane('LISTEN HERE',58.2,2.55,-.55,1.45,.25,26,'#ffffff','#25364a','center');
+studioHit(55.2,1.62,-1.35,5.5,1.65,1.45,'keys','Meme Keycap Sound Bar','Press a Cantonese meme keycap to hear its own sound cue. Try different phrases and compare the tones. This demo uses generated electronic tones rather than original TV audio clips.');
+// 03 — Postcard dispenser: branded cabinet, large touchscreen, illuminated dispense button, output slot and real-looking sample rack.
+studioHeader(48.85,6.35,4.65,'03','POSTCARD-O-MATIC','ONE PRESS · ONE RANDOM HONG KONG MEME');
+cube(48.85,1.58,4.0,2.55,2.5,.95,teal);
+cube(48.85,2.55,3.49,2.12,1.02,.08,navy);
+studioScreen(48.85,2.55,3.435,1.82,.82,['POSTCARD-O-MATIC','A RANDOM HK MEME','ONE CARD, PLEASE'],'#203b43');
+cube(48.85,1.55,3.43,1.38,.36,.12,navy);
+cube(48.85,1.65,3.35,1.08,.12,.06,coral);
+const dispenseButton=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.13,32),yellow);dispenseButton.rotation.x=Math.PI/2;dispenseButton.position.set(49.78,1.65,3.32);scene.add(dispenseButton);
+cube(48.85,.65,4.58,3.0,.14,1.05,metal);cube(48.85,.77,4.22,2.35,.08,.55,paper);
+for(let i=0;i<4;i++){const x=47.55+i*.86;cube(x,2.0,5.12,.64,.88,.08,paper);textPlane(['OLD TV','HK LIFE','NEW JOKE','GOOD LAUGH'][i],x,2.0,5.17,.55,.58,23,'#302a25','#fffaf2','center');}
+studioHit(48.85,1.55,3.8,2.75,2.65,1.2,'postcard','Random Meme Postcard Dispenser','Press DISPENSE to receive a randomly selected Hong Kong meme postcard. Each print carries a different Cantonese phrase and a short note about shared local references.');
+// 04 — Souvenir shop: graphic pegboard, two retail tiers, hanging keyrings, folded totes and a checkout point.
+studioHeader(56.65,6.35,5.0,'04','MEME HONG KONG SHOP','TAKE A LITTLE PIECE OF THE JOKE HOME');
+cube(56.65,2.25,5.98,5.15,2.85,.18,navy);
+for(let i=0;i<6;i++)for(let j=0;j<3;j++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),metal);dot.position.set(54.45+i*.88,1.3+j*.78,5.86);scene.add(dot);}
+for(let row=0;row<2;row++){
+ cube(56.65,1.2+row*.86,5.45,4.75,.13,.75,wood);
+ for(let i=0;i<5;i++){const x=54.75+i*.95;productTile(x,1.55+row*.86,5.04,['HK','笑','MEME','喂','OK'][i],[coral,yellow,teal,paper,coral][i]);}
+}
+for(let i=0;i<4;i++){
+ const x=54.9+i*1.08;const loop=new THREE.Mesh(new THREE.TorusGeometry(.15,.026,8,24),metal);loop.position.set(x,3.02,5.18);scene.add(loop);
+ cube(x,2.77,5.18,.26,.26,.12,[yellow,coral,teal,paper][i]);
+}
+cube(59.2,.8,3.05,2.55,1.28,1.05,navy);cube(59.2,1.47,3.05,2.28,.08,.8,metal);
+studioScreen(59.2,1.92,2.5,1.55,.72,['MEME HK SHOP','SCAN / PAY','THANK YOU!'],'#25364a');
+for(let i=0;i<2;i++){cube(58.7+i*.82,1.82,4.15,.55,.7,.08,paper);textPlane(i?'MEME TOTE':'KEYRING',58.7+i*.82,1.82,4.2,.48,.5,23,'#302a25','#fffaf2','center');}
+studioHit(56.7,1.8,5.55,5.8,2.65,1.0,'shop','MEME HONG KONG Souvenir Shop','Browse the concept merchandise: Cantonese meme keycap keyrings, illustrated postcards, tote bags and small keepsakes inspired by the exhibition.');
+// A communal making table makes this a workshop rather than four isolated vending machines.
+cube(53.35,.58,1.75,4.4,1.02,1.8,white);cube(53.35,1.14,1.75,4.25,.09,1.7,wood);
+for(const x of [51.55,55.15])for(const z of [.95,2.55])cube(x,.28,z,.14,.58,.14,metal);
+textPlane('MAKE  /  MIX  /  PRINT  /  SHARE',53.35,1.25,1.78,3.75,.28,27,'#302a25','#fffaf2','center');
+for(let i=0;i<4;i++){cube(52.0+i*.88,1.23,1.05,.58,.05,.48,[coral,teal,yellow,navy][i]);textPlane(['MAKE','MIX','PRINT','SHARE'][i],52.0+i*.88,1.29,1.3,.48,.17,22,'#ffffff',['#b84f3d','#236b67','#967022','#25364a'][i],'center');}
+cube(60.95,2.05,-.75,.12,2.9,4.1,teal);
+textPlane('WHAT IS YOUR\nHONG KONG MEME?',60.86,2.35,-.72,3.6,1.05,30,'#ffffff','#287c78','center');
+for(let i=0;i<6;i++){const x=59.65+(i%3)*.78,y=1.0+Math.floor(i/3)*.78;cube(x,y,-.58,.58,.48,.07,[yellow,coral,paper,teal,blush,white][i]);}
+textPlane('LEAVE A MEMORY FOR THE NEXT VISITOR',58.8,.55,-.65,4.0,.22,22,'#ffffff','#287c78','center');
+// Warm acoustic rafts and directional floor marks give the studio its own atmosphere and clear visitor circulation.
+for(let i=0;i<4;i++){cube(48.5+i*3.7,3.94,.9,2.65,.09,1.2,[blush,paper,blush,paper][i]);const l=new THREE.PointLight(0xffe4d3,5,9);l.position.set(48.5+i*3.7,3.35,.9);scene.add(l);}
+floorStep('START HERE  →',54,-5.75,yellow);
+floorStep('MAKE SOMETHING TO TAKE HOME',54,5.55,teal);
 const ray=new THREE.Raycaster();let yaw=0,pitch=0,locked=false,hovered=null;const keysDown={};const clock=new THREE.Clock();function zoneAt(){return Math.max(0,Math.min(3,Math.round(camera.position.x/18)))}function setZone(i){if(overviewMode){overviewMode=false;document.querySelector('#overviewMap').classList.remove('open');camera=walkCamera;document.querySelector('#overview').textContent='OVERVIEW'}camera.position.set(roomX[i],1.65,4.5);yaw=0;pitch=0;camera.rotation.set(0,0,0);document.querySelector('#roomtag b').textContent=roomNames[i];document.querySelector('#roomtag small').textContent=roomSubs[i];document.querySelectorAll('.nav-btn[data-room]').forEach(b=>b.classList.toggle('active',Number(b.dataset.room)===i))}
 function toast(msg){const el=document.querySelector('#toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1900)}let audio;function beep(freq=440,dur=.22,type='sine'){audio??=new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.13,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}const captions=['食屎啦你','痴線㗎？','頂唔順啦','當心呀','係咁先啦','講多次？','好尷尬呀','我明我明'];
 function modal(title,body,kicker,buttons=[]){document.querySelector('#mtitle').textContent=title;document.querySelector('#mbody').textContent=body;document.querySelector('#mkicker').textContent=kicker;const box=document.querySelector('#mactions');box.innerHTML='';buttons.forEach(b=>{const el=document.createElement('button');el.className='modal-action '+(b.secondary?'secondary':'');el.textContent=b.label;el.onclick=b.fn;box.append(el)});document.querySelector('#modal').classList.add('open')}function closeModal(){document.querySelector('#modal').classList.remove('open')}document.querySelector('#close').onclick=closeModal;
