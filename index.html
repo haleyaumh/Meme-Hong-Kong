@@ -65,7 +65,7 @@ h1{font:600 clamp(48px,8vw,112px)/.92 'Space Grotesk';letter-spacing:-.075em;mar
  <div class="intro-art"><div class="art-grid"><div class="art-tile"><small>01 / INCONGRUITY</small><b>WAIT.<br>WHAT?</b></div><div class="art-tile"><small>02 / RELIEF</small><b>LAUGH<br>IT OFF.</b></div><div class="art-tile"><small>03 / BELONGING</small><b>YOU HAD<br>TO BE THERE.</b></div><div class="art-tile"><small>HK / INTERNET CULTURE</small><b>同我<br>笑啦。</b></div></div></div>
 </section>
 <div id="hud"><div class="hudbox"><div id="roomname">WELCOME</div><div id="roomsub">Explore at your own pace</div></div></div>
-<nav id="zone-nav"><button data-zone="0">01 INCONGRUITY</button><button data-zone="16">02 RELIEF</button><button data-zone="32">03 BELONGING</button><button data-zone="48">04 WORKSHOP</button></nav><div id="controls">W / S&nbsp; FORWARD / BACK<br>A / D&nbsp; LEFT / RIGHT (NEXT ROOMS →)<br>MOUSE&nbsp; LOOK · E / CLICK&nbsp; INTERACT<br>ZONE BUTTONS&nbsp; JUMP TO A ROOM</div>
+<nav id="zone-nav"><button data-zone="0">01 INCONGRUITY</button><button data-zone="16">02 RELIEF</button><button data-zone="32">03 BELONGING</button><button data-zone="48">04 WORKSHOP</button></nav><div id="controls">W / S&nbsp; FORWARD / BACK<br>A / D&nbsp; STRAFE LEFT / RIGHT<br>1–4&nbsp; JUMP TO A ZONE<br>MOUSE&nbsp; LOOK · E / CLICK&nbsp; INTERACT</div>
 <div id="crosshair"></div><div id="prompt">CLICK TO EXPLORE</div>
 <div id="modal"><div class="modal-card"><button class="close" id="close">×</button><div class="modal-kicker" id="mkicker">INTERACTIVE EXHIBIT</div><h2 id="mtitle">Exhibit title</h2><p id="mbody"></p><div id="mactions"></div></div></div>
 <div id="toast"></div>
@@ -146,22 +146,36 @@ photoFrame('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=fo
 photoFrame('https://images.unsplash.com/photo-1513415564515-763d91423bdd?auto=format&fit=crop&w=900&q=85',32,2.05,-5.72,2.1,1.18,'SHARED PLACES / SHARED MEMORY');
 photoFrame('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85',48,2.05,-5.72,2.1,1.18,'THE MEME WORKSHOP');
 
-// Physical workshop objects: photo booth, oversized sound keys, postcard dispenser and souvenir plinths.
-function station(x,z,w,d,height=.85){box(x,height/2,z,w,height,d,white);box(x,.08,z,w+.08,.12,d+.08,dark)}
+// Pitch-inspired physical workshop: walk-in booth, tactile keycaps, postcard machine and stocked souvenir shelves.
 function clickable(mesh,id,title,tag,desc){mesh.userData={id,title,tag,desc};interactives.push(mesh);return mesh}
-station(44,0,2.7,2.1,1.05);
-box(44,2.05,0,2.55,2.0,.16,dark);
-box(44,2.05,.10,2.32,1.76,.08,white);
-box(44,2.08,.16,.12,.12,.12,dark);
-clickable(box(44,1.1,1.12,2.2,.22,.12,grey),'booth','KEY YOURSELF','PHOTO BOOTH','Step into the booth, choose a meme caption and pose for a photo-style moment.');
-station(49,0,2.8,2.1,.85);
-for(let i=0;i<6;i++){const k=box(47.95+i*.42,1.02,.02,.34,.22,.34,i%2?grey:white);clickable(k,'keys','PRESS PLAY','SOUND KEYCAPS','Press a keycap to hear a different Cantonese meme-inspired sound.')}
-station(44,4,2.4,1.8,.9);
-box(44,1.35,3.15,1.65,.48,.10,grey);
-clickable(box(44,1.45,3.0,.65,.55,.22,white),'postcard','TAKE ONE','POSTCARD DISPENSER','Dispense a random meme postcard.');
-station(50.5,4,3.0,1.8,.9);
-for(let i=0;i<3;i++){const item=box(49.65+i*.82,1.25,3.9,.62,.58,.62,i===1?grey:white);clickable(item,'shop','TAKE IT HOME','SOUVENIR SHOP','Browse keycap keyrings, postcards and exhibition souvenirs.')}
-
+function sign(text,x,y,z,w=2.4,h=.32,size=28){return label(text,x-w/2,y,z,w,h,size,'#171717','#ffffff')}
+function plinth(x,z,w,d,h=.9){box(x,h/2,z,w,h,d,white);box(x,.08,z,w+.08,.12,d+.08,dark)}
+// Walk-in meme photo booth with curtains and a large portrait screen.
+box(44,1.85,-1.8,3.15,3.7,.22,dark);box(44,1.85,-1.65,2.88,3.42,.12,white);
+box(42.52,1.8,-1.48,.18,3.15,.28,dark);box(45.48,1.8,-1.48,.18,3.15,.28,dark);box(44,3.68,-1.48,3.0,.22,.28,dark);
+box(44,1.95,-1.39,2.35,2.55,.08,grey);
+const boothCanvas=document.createElement('canvas');boothCanvas.width=640;boothCanvas.height=720;
+const bg=boothCanvas.getContext('2d');bg.fillStyle='#e8e8e4';bg.fillRect(0,0,640,720);bg.fillStyle='#171717';bg.font='bold 34px Arial';bg.textAlign='center';bg.fillText('MEME HONG KONG',320,78);bg.fillStyle='#c9c9c3';bg.fillRect(120,130,400,440);bg.fillStyle='#171717';bg.font='bold 46px Arial';bg.fillText('KEY YOURSELF',320,630);
+const boothTex=new THREE.CanvasTexture(boothCanvas);boothTex.colorSpace=THREE.SRGBColorSpace;
+const boothImage=new THREE.Mesh(new THREE.PlaneGeometry(2.02,2.23),new THREE.MeshBasicMaterial({map:boothTex}));boothImage.position.set(44,2.0,-1.285);scene.add(boothImage);
+sign('MEME PHOTO BOOTH',44,4.05,-1.4,3.2,.34,30);
+clickable(box(44,1.0,-.25,2.6,.18,.35,grey),'booth','KEY YOURSELF','MEME PHOTO BOOTH','Step into the booth, choose a meme caption and pose for a photo-style moment.');
+// Large, individually pressable sound keycaps and a headphone listening point.
+plinth(49,-1.3,3.5,2.2,.82);
+const keyPhrases=['食屎啦你','痴線㗎？','笑咗出聲','頂唔順','係咁先'];
+for(let i=0;i<5;i++){const x=47.65+i*.67;const k=box(x,1.12,-1.15,.55,.34,.58,i%2?grey:white);box(x,1.30,-1.15,.48,.035,.50,dark);sign(keyPhrases[i],x,1.39,-.84,.62,.16,17);clickable(k,'keys','PRESS PLAY','MEME KEYCAP','Press a keycap to hear a different Cantonese meme-inspired sound.')}
+const headphone=new THREE.Group();const arc=new THREE.Mesh(new THREE.TorusGeometry(.34,.055,8,24,Math.PI),dark);arc.rotation.z=Math.PI;arc.position.set(50.55,1.65,-1.1);headphone.add(arc);
+for(const x of [50.22,50.88]){const ear=new THREE.Mesh(new THREE.BoxGeometry(.15,.32,.18),dark);ear.position.set(x,1.48,-1.1);headphone.add(ear)}scene.add(headphone);
+sign('LISTEN · PRESS · SHARE',49,2.1,-2.45,3.4,.25,20);
+// Upright postcard dispenser with display window and retrieval slot.
+box(44,1.25,3.45,1.65,2.5,.72,white);box(44,1.25,3.08,1.72,2.55,.08,dark);box(44,1.82,3.02,1.28,.72,.06,grey);
+label('RANDOM MEME',43.38,1.95,2.975,1.25,.18,19,'#171717','#deded9');label('POSTCARD',43.38,1.68,2.975,1.25,.18,19,'#171717','#deded9');
+box(44,.55,2.99,.78,.16,.07,dark);clickable(box(44,.66,2.91,.62,.12,.12,grey),'postcard','TAKE ONE','POSTCARD DISPENSER','Dispense a surprise postcard with a short Hong Kong meme-style line.');
+sign('TAKE A RANDOM MEME HOME',44,2.65,2.98,2.8,.22,17);
+// Souvenir shelves with keyrings and postcard-style merchandise.
+plinth(50.5,3.45,3.7,2.2,.82);for(let level=0;level<2;level++)box(50.5,1.0+level*.62,3.32,3.45,.08,1.75,grey);
+for(let i=0;i<5;i++){const x=49.15+i*.67;const tag=box(x,1.36,2.62,.42,.5,.08,i%2?white:grey);clickable(tag,'shop','TAKE IT HOME','SOUVENIR SHOP','Browse keycap keyrings, postcards and small objects inspired by Hong Kong internet culture.');const ring=new THREE.Mesh(new THREE.TorusGeometry(.12,.025,6,16),dark);ring.position.set(x,1.75,2.6);scene.add(ring)}
+box(50.5,2.0,4.05,.72,.9,.12,white);box(50.5,1.55,4.05,.9,.08,.18,grey);sign('SOUVENIR SHOP',50.5,2.75,2.52,3.4,.3,27);
 // workshop installations
 function stand(x,z,w,d){box(x,.55,z,w,1.1,d,white);box(x,.08,z,w+.1,.12,d+.1,dark)}
 exhibit(45,-5,'KEY YOURSELF','MEME PHOTO BOOTH','Step into a familiar scene','booth','Choose a meme mood, pose for the camera and make a playful portrait. This demo uses a local preview rather than uploading or storing your image.', 'booth');
@@ -194,6 +208,8 @@ let locked=false;const keys={};document.addEventListener('keydown',e=>{
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
   keys[e.code]=true;
   if(e.code==='Escape'&&locked)document.exitPointerLock();
+  const destinations={Digit1:0,Digit2:16,Digit3:32,Digit4:48};
+  if(destinations[e.code]!==undefined){camera.position.set(destinations[e.code],1.65,0);yaw=0;pitch=0;camera.rotation.set(0,0,0);toast('Zone '+e.code.slice(-1));}
   if((e.code==='KeyE'||e.code==='Enter')&&hovered&&!document.querySelector('#modal').classList.contains('open'))interact(hovered);
 });document.addEventListener('keyup',e=>keys[e.code]=false);
 renderer.domElement.addEventListener('click',()=>{
