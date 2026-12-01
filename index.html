@@ -55,6 +55,56 @@ h1{font:600 clamp(48px,8vw,112px)/.92 'Space Grotesk';letter-spacing:-.075em;mar
 #error-screen h2{font:600 clamp(30px,5vw,54px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.05em;max-width:720px}
 #error-screen p{max-width:680px;line-height:1.7;color:#555}
 #error-detail{font:12px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#777;max-width:800px}
+
+/* Museum-style navigator inspired by the supplied reference screenshots */
+.topbar{height:52px;padding:0 18px;background:#111318;color:#f4f4f1;border-bottom:1px solid #30343b}
+.brand{font-size:14px;letter-spacing:.08em}.brand span{color:#a6abb3}
+.topmeta{color:#a6abb3}
+#intro{inset:52px 0 0}
+#scene{left:286px;top:52px;right:0;bottom:0;background:#15171b}
+#scene canvas{width:100%;height:100%}
+#hud{left:306px;bottom:18px}
+#zone-nav{display:none}
+#controls{right:18px;bottom:18px}
+#museum-nav{display:none;position:fixed;z-index:7;left:0;top:52px;bottom:0;width:286px;background:#171a20;color:#dfe2e7;border-right:1px solid #343943;overflow:auto;font-size:12px}
+#museum-nav.visible{display:block}
+.nav-head{padding:17px 14px 12px;border-bottom:1px solid #343943}
+.nav-head .eyebrow{font-size:10px;letter-spacing:.16em;color:#858d99}
+.nav-head strong{display:block;font:600 15px 'Space Grotesk';margin:5px 0}
+.nav-head small{color:#8e96a2;line-height:1.5}
+.nav-group{padding:10px 0;border-bottom:1px solid #303640}
+.nav-group-title{padding:4px 14px 8px;color:#9aa2ae;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+.nav-item{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-left:3px solid transparent;background:transparent;color:#cbd0d8;padding:10px 13px;font:12px 'DM Sans';cursor:pointer}
+.nav-item:hover,.nav-item.active{background:#2a3039;color:#fff;border-left-color:#c4a56a}
+.nav-item .num{color:#a99a7b;font-size:10px;min-width:20px}
+.nav-item .sub{display:block;color:#858d99;font-size:10px;margin-top:3px}
+.nav-footer{padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.nav-footer button,.view-tools button{background:#242a33;color:#dce0e6;border:1px solid #3a424d;padding:9px 8px;font:10px 'DM Sans';cursor:pointer}
+.nav-footer button:hover,.view-tools button:hover,.view-tools button.active{background:#4b535e;color:#fff}
+#museum-tools{display:none;position:fixed;z-index:7;top:62px;right:12px;gap:6px;align-items:center}
+#museum-tools.visible{display:flex}
+.view-tools{display:flex;gap:5px;background:#171a20dd;padding:6px;border:1px solid #343943}
+#museum-status{position:fixed;z-index:6;left:306px;top:64px;color:#c4c8ce;background:#171a20cc;padding:8px 11px;font-size:10px;letter-spacing:.06em;pointer-events:none}
+#controls{background:#171a20dd;color:#cbd0d8;border-color:#343943}
+#hud .hudbox{background:#171a20e8;color:#fff;border-color:#3b414b}
+#roomsub{color:#a4aab3}
+#crosshair{border-color:#ddd}
+#prompt{bottom:82px}
+#modal .modal-card{border:1px solid #ddd}
+@media(max-width:800px){
+ #museum-nav{width:220px}#scene{left:220px}
+ #museum-status{left:232px}#hud{left:232px}
+ #museum-tools{top:auto;bottom:150px;right:10px;flex-direction:column}
+}
+@media(max-width:600px){
+ #museum-nav{width:100%;height:160px;bottom:auto;top:auto;left:0;display:none}
+ #museum-nav.visible{display:block}
+ #scene{left:0;top:52px;bottom:160px}
+ #museum-status{left:10px;top:60px}
+ #hud{left:10px;bottom:170px}
+ #controls{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -64,6 +114,32 @@ h1{font:600 clamp(48px,8vw,112px)/.92 'Space Grotesk';letter-spacing:-.075em;mar
  <div><div class="kicker">An exhibition of humour, memory & belonging</div><h1>MEME<br>HONG KONG<span style="color:#aaa">.</span></h1><p class="lead">Why do old pictures become memes? Why do we laugh — and who gets the joke? Step inside an exhibition about the cultural references, shared memories and collective laughter behind Hong Kong internet humour.</p><button class="enter" id="enter">Enter the exhibition&nbsp; ↗</button><p style="font-size:10px;color:#999;margin-top:18px;letter-spacing:.08em">BEST EXPERIENCED ON DESKTOP · SOUND OPTIONAL</p></div>
  <div class="intro-art"><div class="art-grid"><div class="art-tile"><small>01 / INCONGRUITY</small><b>WAIT.<br>WHAT?</b></div><div class="art-tile"><small>02 / RELIEF</small><b>LAUGH<br>IT OFF.</b></div><div class="art-tile"><small>03 / BELONGING</small><b>YOU HAD<br>TO BE THERE.</b></div><div class="art-tile"><small>HK / INTERNET CULTURE</small><b>同我<br>笑啦。</b></div></div></div>
 </section>
+
+<aside id="museum-nav">
+ <div class="nav-head"><div class="eyebrow">NAVIGATOR / MEME HONG KONG</div><strong>Exhibition Guide</strong><small>Four connected spaces · 3 thematic zones + participatory workshop</small></div>
+ <div class="nav-group"><div class="nav-group-title">00 · Welcome</div><button class="nav-item" data-view="overview"><span class="num">00</span><span>Full exhibition overview<span class="sub">Bird's-eye floor plan</span></span></button></div>
+ <div class="nav-group"><div class="nav-group-title">01 · Incongruity</div>
+ <button class="nav-item" data-x="0" data-z="6"><span class="num">01</span><span>Old image / new joke<span class="sub">Source material</span></span></button>
+ <button class="nav-item" data-x="0" data-z="6"><span class="num">02</span><span>The twist<span class="sub">Expectation meets absurdity</span></span></button>
+ <button class="nav-item" data-x="0" data-z="-4"><span class="num">03</span><span>Out of context<span class="sub">Remix culture</span></span></button></div>
+ <div class="nav-group"><div class="nav-group-title">02 · Relief</div>
+ <button class="nav-item" data-x="16" data-z="6"><span class="num">04</span><span>Laugh it off<span class="sub">A release from tension</span></span></button>
+ <button class="nav-item" data-x="16" data-z="6"><span class="num">05</span><span>I thought it was just me<span class="sub">Recognition</span></span></button>
+ <button class="nav-item" data-x="16" data-z="-4"><span class="num">06</span><span>Collective laughter<span class="sub">Sound installation</span></span></button></div>
+ <div class="nav-group"><div class="nav-group-title">03 · Social identity & belonging</div>
+ <button class="nav-item" data-x="32" data-z="6"><span class="num">07</span><span>You had to be there<span class="sub">Shared memory</span></span></button>
+ <button class="nav-item" data-x="32" data-z="6"><span class="num">08</span><span>In the know<span class="sub">Insider language</span></span></button>
+ <button class="nav-item" data-x="32" data-z="-4"><span class="num">09</span><span>A Hong Kong mood<span class="sub">Collective identity</span></span></button></div>
+ <div class="nav-group"><div class="nav-group-title">04 · Interactive workshop</div>
+ <button class="nav-item" data-x="48" data-z="0"><span class="num">10</span><span>Key yourself<span class="sub">Meme photo booth</span></span></button>
+ <button class="nav-item" data-x="48" data-z="0"><span class="num">11</span><span>Sound keycaps<span class="sub">Press a key, hear a meme</span></span></button>
+ <button class="nav-item" data-x="48" data-z="0"><span class="num">12</span><span>Random postcard<span class="sub">Take a meme home</span></span></button>
+ <button class="nav-item" data-x="48" data-z="0"><span class="num">13</span><span>Souvenir shop<span class="sub">Keyrings & keepsakes</span></span></button></div>
+ <div class="nav-footer"><button id="nav-overview">FULL OVERVIEW</button><button id="nav-closeup">FREE VIEW</button><button id="nav-back">BACK TO ENTRANCE</button><button id="nav-help">HOW TO EXPLORE</button></div>
+</aside>
+<div id="museum-tools"><div class="view-tools"><button id="view-overview" class="active">OVERVIEW</button><button id="view-room">ROOM VIEW</button><button id="view-free">FREE VIEW</button></div></div>
+<div id="museum-status">FULL EXHIBITION · BIRD'S-EYE VIEW</div>
+
 <div id="hud"><div class="hudbox"><div id="roomname">WELCOME</div><div id="roomsub">Explore at your own pace</div></div></div>
 <nav id="zone-nav"><button data-zone="0">01 INCONGRUITY</button><button data-zone="16">02 RELIEF</button><button data-zone="32">03 BELONGING</button><button data-zone="48">04 WORKSHOP</button></nav><div id="controls">W / S&nbsp; FORWARD / BACK<br>A / D&nbsp; STRAFE LEFT / RIGHT<br>1–4&nbsp; JUMP TO A ZONE<br>MOUSE&nbsp; LOOK · E / CLICK&nbsp; INTERACT</div>
 <div id="crosshair"></div><div id="prompt">CLICK TO EXPLORE</div>
@@ -93,8 +169,8 @@ import * as THREE from 'three';
 window.__memeGalleryReady=true;
 const mount=document.querySelector('#scene');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xf2f2ef);scene.fog=new THREE.Fog(0xf2f2ef,22,62);
-const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.65,8);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.9;mount.appendChild(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(72,Math.max(320,innerWidth-286)/Math.max(240,innerHeight-52),.1,120);camera.position.set(0,1.65,8);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(Math.max(320,innerWidth-286),Math.max(240,innerHeight-52));renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.9;mount.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xffffff,0xb9b9b3,1.15));
 const key=new THREE.DirectionalLight(0xffffff,1.35);key.position.set(-8,12,8);key.castShadow=true;scene.add(key);
 const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
@@ -221,6 +297,53 @@ document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockEl
 let yaw=0,pitch=0;document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.002;pitch-=e.movementY*.002;pitch=Math.max(-1.1,Math.min(1.1,pitch));camera.rotation.set(pitch,yaw,0,'YXZ')});
 document.querySelector('#enter').onclick=()=>{document.querySelector('#intro').classList.add('hidden');document.querySelector('#hud').style.display='flex';document.querySelector('#controls').style.display='block';document.querySelector('#zone-nav').style.display='flex';document.querySelector('#crosshair').style.display='block';renderer.domElement.requestPointerLock();toast('WASD to move · Mouse to look · E or click an exhibit')};
 document.querySelectorAll('#mobile button').forEach(b=>{b.addEventListener('touchstart',e=>{e.preventDefault();keys[b.dataset.move]=true});b.addEventListener('touchend',()=>keys[b.dataset.move]=false)});
+
+/* Navigator: jump-to-room and bird's-eye / room / free-camera modes */
+const navPanel=document.getElementById('museum-nav');
+const museumTools=document.getElementById('museum-tools');
+const statusLine=document.getElementById('museum-status');
+let museumMode='overview';
+function releaseLock(){if(document.pointerLockElement)document.exitPointerLock();}
+function overviewView(){
+ museumMode='overview';releaseLock();
+ camera.position.set(25,43,49);camera.lookAt(24,0,0);yaw=0;pitch=0;
+ document.getElementById('view-overview').classList.add('active');
+ document.getElementById('view-room').classList.remove('active');
+ document.getElementById('view-free').classList.remove('active');
+ statusLine.textContent='FULL EXHIBITION · BIRD’S-EYE VIEW';
+}
+function roomView(x){
+ museumMode='room';releaseLock();
+ camera.position.set(x,7.8,13.5);camera.lookAt(x,1,0);yaw=0;pitch=0;
+ document.getElementById('view-overview').classList.remove('active');
+ document.getElementById('view-room').classList.add('active');
+ document.getElementById('view-free').classList.remove('active');
+ const room=roomData.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a);
+ statusLine.textContent=room.n+' · ROOM VIEW';
+}
+function freeView(x=0){museumMode='free';releaseLock();camera.position.set(x,1.65,7.5);yaw=0;pitch=0;camera.rotation.set(0,0,0);
+ document.getElementById('view-overview').classList.remove('active');
+ document.getElementById('view-room').classList.remove('active');
+ document.getElementById('view-free').classList.add('active');
+ statusLine.textContent='FREE VIEW · WASD MOVE · MOUSE LOOK · E INTERACT';
+}
+document.getElementById('enter').addEventListener('click',()=>{
+ navPanel.classList.add('visible');museumTools.classList.add('visible');
+ setTimeout(()=>{overviewView();},80);
+});
+document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('click',()=>{
+ document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));item.classList.add('active');
+ if(item.dataset.view==='overview'){overviewView();return;}
+ roomView(Number(item.dataset.x||0));
+}));
+document.getElementById('nav-overview').onclick=overviewView;
+document.getElementById('view-overview').onclick=overviewView;
+document.getElementById('view-room').onclick=()=>roomView(roomAt().x);
+document.getElementById('view-free').onclick=()=>freeView(roomAt().x);
+document.getElementById('nav-closeup').onclick=()=>freeView(roomAt().x);
+document.getElementById('nav-back').onclick=()=>{document.querySelector('#intro').classList.remove('hidden');navPanel.classList.remove('visible');museumTools.classList.remove('visible');};
+document.getElementById('nav-help').onclick=()=>modal('How to explore','Choose a room or installation from the left navigator. Use OVERVIEW to see the whole exhibition, ROOM VIEW for a closer look, or FREE VIEW to walk with W A S D. In free view, click the gallery to use mouse-look; press E or click an exhibit to interact.','VISITOR GUIDE',[{label:'Got it',fn:()=>document.querySelector('#modal').classList.remove('open')}]);
+
 const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const speed=5.2;let move=new THREE.Vector3();if(keys.KeyW||keys.forward)move.add(forward);if(keys.KeyS||keys.back)move.sub(forward);if(keys.KeyD||keys.right)move.add(right);if(keys.KeyA||keys.left)move.sub(right);if(move.length())camera.position.addScaledVector(move.normalize(),speed*dt);
 camera.position.x=THREE.MathUtils.clamp(camera.position.x,-5.8,53.8);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-5.8,5.8);camera.position.y=1.65;
@@ -228,7 +351,7 @@ const r=roomAt();document.querySelector('#roomname').textContent=r.n;document.qu
 ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactives,false);hovered=hits.length?hits[0].object:null;document.querySelector('#prompt').classList.toggle('show',!!hovered&&!locked);if(hovered&&locked)document.querySelector('#prompt').textContent='CLICK TO EXPLORE';
 renderer.render(scene,camera)}
 renderer.domElement.addEventListener('mousedown',e=>{if(e.button!==0||!locked)return;ray.setFromCamera(new THREE.Vector2(0,0),camera);const h=ray.intersectObjects(interactives,false);if(h.length)interact(h[0].object)});
-window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+window.addEventListener('resize',()=>{camera.aspect=Math.max(320,innerWidth-286)/Math.max(240,innerHeight-52);camera.updateProjectionMatrix();renderer.setSize(Math.max(320,innerWidth-286),Math.max(240,innerHeight-52))});
 animate();
 </script>
 </body></html>
