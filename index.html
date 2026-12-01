@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEME HONG KONG — Virtual Exhibition</title>
+<meta name="description" content="An interactive virtual exhibition exploring Hong Kong memes, humour, shared memories and belonging.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--ink:#171717;--muted:#777;--line:#e6e6e3;--paper:#f7f7f4;--white:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f7f7f4;color:var(--ink);font-family:'DM Sans',sans-serif}
+#scene{position:fixed;inset:0}canvas{display:block}
+#grain{position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
+.topbar{position:fixed;z-index:5;top:0;left:0;right:0;height:72px;padding:0 30px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd;background:rgba(255,255,255,.88);backdrop-filter:blur(14px)}
+.brand{font:700 15px 'Space Grotesk';letter-spacing:.16em}.brand span{font-weight:400;color:#888}
+.topmeta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#777}
+#intro{position:fixed;z-index:8;inset:72px 0 0;background:rgba(248,248,245,.97);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:6vw 9vw;gap:6vw;transition:opacity .5s,visibility .5s}
+#intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#777;margin-bottom:24px}
+h1{font:600 clamp(48px,8vw,112px)/.92 'Space Grotesk';letter-spacing:-.075em;margin:0 0 26px}
+.lead{font-size:clamp(16px,1.6vw,20px);line-height:1.65;color:#555;max-width:550px}
+.enter{margin-top:32px;background:#171717;color:white;border:0;padding:17px 24px;font:600 12px 'DM Sans';letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+.enter:hover{background:#444}
+.intro-art{height:min(58vh,500px);position:relative;border:1px solid #ddd;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.art-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:75%;transform:rotate(-7deg)}
+.art-tile{aspect-ratio:1;background:#f2f2ef;border:1px solid #e1e1dc;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.art-tile b{font:600 clamp(17px,2vw,30px)/1.1 'Space Grotesk';letter-spacing:-.05em}
+.art-tile small{font-size:9px;letter-spacing:.16em;color:#888}
+.art-tile:nth-child(2){background:#e8e8e4}.art-tile:nth-child(3){background:#deded9}.art-tile:nth-child(4){background:#f8f8f5}
+#hud{position:fixed;z-index:4;left:24px;bottom:22px;display:none;gap:12px;align-items:flex-end}
+.hudbox{background:rgba(255,255,255,.9);border:1px solid #ddd;padding:12px 15px;backdrop-filter:blur(10px)}
+#roomname{font:600 13px 'Space Grotesk';letter-spacing:.08em;text-transform:uppercase}
+#roomsub{font-size:10px;color:#888;margin-top:4px;letter-spacing:.08em}
+#controls{position:fixed;z-index:4;right:24px;bottom:22px;background:rgba(255,255,255,.9);border:1px solid #ddd;padding:12px 15px;font-size:10px;color:#777;line-height:1.8;display:none}
+#prompt{position:fixed;z-index:5;left:50%;bottom:95px;transform:translateX(-50%);background:#171717;color:white;padding:11px 16px;font-size:11px;letter-spacing:.06em;opacity:0;transition:opacity .2s;pointer-events:none}
+#prompt.show{opacity:1}
+#crosshair{position:fixed;z-index:4;left:50%;top:50%;width:7px;height:7px;border:1px solid rgba(0,0,0,.4);border-radius:50%;transform:translate(-50%,-50%);display:none}
+#modal{position:fixed;z-index:10;inset:0;background:rgba(20,20,20,.35);display:none;align-items:center;justify-content:center;padding:20px}
+#modal.open{display:flex}
+.modal-card{width:min(560px,100%);background:#fff;padding:34px 38px;box-shadow:0 20px 80px #0002;position:relative}
+.close{position:absolute;right:18px;top:16px;border:0;background:none;font-size:22px;cursor:pointer}
+.modal-kicker{font-size:10px;letter-spacing:.18em;color:#888;text-transform:uppercase}
+.modal-card h2{font:600 34px 'Space Grotesk';letter-spacing:-.05em;margin:12px 0}
+.modal-card p{color:#666;line-height:1.7;font-size:14px}
+.modal-action{border:1px solid #171717;background:#171717;color:white;padding:12px 17px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin-top:10px}
+.modal-action.secondary{background:#fff;color:#171717;margin-left:8px}
+#toast{position:fixed;z-index:12;top:88px;left:50%;transform:translateX(-50%);background:#171717;color:#fff;padding:12px 18px;font-size:12px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.show{opacity:1}
+#mobile{display:none;position:fixed;z-index:6;bottom:18px;right:18px;gap:8px}
+#mobile button{width:48px;height:48px;border:1px solid #ddd;background:#fff;border-radius:50%;font-size:18px}
+@media(max-width:700px){#intro{grid-template-columns:1fr;padding:10vw 8vw;overflow:auto} .intro-art{height:180px}.topbar{padding:0 18px}.topmeta{display:none}#controls{display:none!important}#hud{left:12px;bottom:12px}#mobile{display:flex}h1{font-size:56px}}
+</style>
+</head>
+<body>
+<div id="scene"></div><div id="grain"></div>
+<header class="topbar"><div class="brand">MEME <span>HONG KONG</span></div><div class="topmeta">A virtual exhibition · 2026</div></header>
+<section id="intro">
+ <div><div class="kicker">An exhibition of humour, memory & belonging</div><h1>MEME<br>HONG KONG<span style="color:#aaa">.</span></h1><p class="lead">Why do old pictures become memes? Why do we laugh — and who gets the joke? Step inside an exhibition about the cultural references, shared memories and collective laughter behind Hong Kong internet humour.</p><button class="enter" id="enter">Enter the exhibition&nbsp; ↗</button><p style="font-size:10px;color:#999;margin-top:18px;letter-spacing:.08em">BEST EXPERIENCED ON DESKTOP · SOUND OPTIONAL</p></div>
+ <div class="intro-art"><div class="art-grid"><div class="art-tile"><small>01 / INCONGRUITY</small><b>WAIT.<br>WHAT?</b></div><div class="art-tile"><small>02 / RELIEF</small><b>LAUGH<br>IT OFF.</b></div><div class="art-tile"><small>03 / BELONGING</small><b>YOU HAD<br>TO BE THERE.</b></div><div class="art-tile"><small>HK / INTERNET CULTURE</small><b>同我<br>笑啦。</b></div></div></div>
+</section>
+<div id="hud"><div class="hudbox"><div id="roomname">WELCOME</div><div id="roomsub">Explore at your own pace</div></div></div>
+<div id="controls">W A S D&nbsp; MOVE<br>MOUSE&nbsp; LOOK<br>CLICK&nbsp; INTERACT<br>ESC&nbsp; RELEASE MOUSE</div>
+<div id="crosshair"></div><div id="prompt">CLICK TO EXPLORE</div>
+<div id="modal"><div class="modal-card"><button class="close" id="close">×</button><div class="modal-kicker" id="mkicker">INTERACTIVE EXHIBIT</div><h2 id="mtitle">Exhibit title</h2><p id="mbody"></p><div id="mactions"></div></div></div>
+<div id="toast"></div>
+<div id="mobile"><button data-move="forward">↑</button><button data-move="left">←</button><button data-move="back">↓</button><button data-move="right">→</button></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const mount=document.querySelector('#scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xf2f2ef);scene.fog=new THREE.Fog(0xf2f2ef,22,62);
+const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.65,8);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0xb9b9b3,2));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-8,12,8);key.castShadow=true;scene.add(key);
+const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const white=mat(0xffffff),wall=mat(0xfafaf8),floor=mat(0xe9e9e5),dark=mat(0x191919),grey=mat(0xd8d8d3),glass=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.2,metalness:.1});
+function box(x,y,z,w,h,d,m=white){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+function label(text,x,y,z,w=3,h=.6,size=72,color='#171717',bg='#ffffff'){const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=color;g.font='600 '+size+'px Space Grotesk, Arial';g.textBaseline='middle';g.fillText(text,45,130);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));mesh.position.set(x,y,z);scene.add(mesh);return mesh}
+function panel(x,z,title,tag,sub,rotation=0){box(x,2,z,.08,3.2,.12,dark);const p=box(x,2,z-.08,2.8,2.2,.12,white);p.rotation.y=rotation;label(tag,x-1.15,2.82,z-.16,2.3,.25,25,'#888','#fff');label(title,x-1.15,2.25,z-.16,2.3,.62,60,'#171717','#fff');label(sub,x-1.15,1.72,z-.16,2.3,.24,22,'#666','#fff');return p}
+function room(x,title,num,desc){box(x,0,0,14,.18,14,floor);box(x,4,0,14,.18,14,white);box(x-7,2,0,.18,4,14,wall);box(x+7,2,0,.18,4,14,wall);box(x,2,-7,14,4,.18,wall);box(x,2,7,14,4,.18,wall);label(num+' / '+title.toUpperCase(),x-5.8,3.3,6.88,5,.48,34,'#171717','#fafaf8');label(desc,x-5.8,2.8,6.87,5,.25,18,'#777','#fafaf8');}
+function exhibit(x,z,title,tag,sub,id,desc,action){const base=box(x,1.5,z,2.8,2.25,.16,white);base.userData={id,title,tag,desc,action};const border=box(x,1.5,z-.1,2.92,2.37,.035,grey);border.userData=base.userData;label(tag,x-1.15,2.35,z-.13,2.3,.22,22,'#888','#fff');label(title,x-1.15,1.78,z-.13,2.3,.56,53,'#171717','#fff');label(sub,x-1.15,1.22,z-.13,2.3,.2,17,'#666','#fff');interactives.push(base,border);return base}
+const interactives=[];
+room(0,'Incongruity','01','When two unrelated ideas collide');
+room(16,'Relief','02','Turning tension into laughter');
+room(32,'Social identity & belonging','03','The joke that brings us together');
+room(48,'Meme workshop','04','Make, hear and take a piece of the culture');
+/* open connecting thresholds */
+for(const x of [8,24,40]){box(x,1.9,0,.2,3.8,14,wall);box(x,1.9,-4.8,.22,3.8,4.4,wall);box(x,1.9,4.8,.22,3.8,4.4,wall)}
+// architectural light strips
+for(let x of [0,16,32,48]){box(x,3.88,0,5,.05,.05,mat(0xffffff));const l=new THREE.PointLight(0xffffff,18,12);l.position.set(x,3.5,0);scene.add(l)}
+// room 1
+exhibit(-3, -6,'OLD IMAGE / NEW JOKE','SOURCE MATERIAL','A familiar image, remixed','source','An ordinary photograph can outlive its original context. Repeated, captioned and recirculated, it becomes a shared visual reference. The humour often comes from the unexpected gap between the original moment and its new use.');
+exhibit(3,-6,'THE TWIST','INCONGRUITY','Expectation meets absurdity','twist','Incongruity theory suggests that humour can emerge when a punchline breaks the pattern we expected. A meme compresses that surprise into one instantly readable image.');
+exhibit(-3,5,'OUT OF CONTEXT','REMIX CULTURE','A new meaning travels','remix','The same image can carry different meanings in different online conversations. Context is not decoration: it is part of the joke.');
+// room2
+exhibit(13,-6,'LAUGH IT OFF','RELIEF','A small release from tension','release','A meme can turn awkwardness, frustration or embarrassment into something shareable. Laughing at the situation — or at ourselves — can make a difficult feeling feel lighter.');
+exhibit(19,-6,'I THOUGHT IT WAS JUST ME','RECOGNITION','The comfort of being understood','recognition','When a meme describes an experience we thought was private, recognition itself becomes funny. The laugh says: I know exactly what you mean.');
+exhibit(16,5,'COLLECTIVE LAUGHTER','SOUND INSTALLATION','Listen, join in, pass it on','crowd','A room of individual reactions becomes a shared atmosphere. Try the sound installation and hear how laughter changes when it is experienced together.', 'sound');
+// room3
+exhibit(29,-6,'YOU HAD TO BE THERE','SHARED MEMORY','References that need a backstory','memory','Some memes rely on local television, celebrities, public moments, slang or a particular generation’s memories. Knowing the reference makes the joke feel like an invitation.');
+exhibit(35,-6,'IN THE KNOW','IN-GROUP LANGUAGE','Who gets the joke?','insider','Memes can create belonging, but they can also exclude. If you do not recognise the person, phrase or event, the humour may remain opaque. This room asks who is included in the laughter.');
+exhibit(32,5,'A HONG KONG MOOD','COLLECTIVE IDENTITY','Humour as cultural shorthand','identity','A meme can become a shorthand for shared frustrations, affection and everyday life. It does not represent everyone, but it can reveal how a community sees itself.');
+// workshop installations
+function stand(x,z,w,d){box(x,.55,z,w,1.1,d,white);box(x,.08,z,w+.1,.12,d+.1,dark)}
+exhibit(45,-5,'KEY YOURSELF','MEME PHOTO BOOTH','Step into a familiar scene','booth','Choose a meme mood, pose for the camera and make a playful portrait. This demo uses a local preview rather than uploading or storing your image.', 'booth');
+exhibit(51,-5,'PRESS PLAY','SOUND KEYCAPS','Every key has a different voice','keys','Press a keycap to hear a playful Cantonese meme-inspired sound. The demo uses generated tones and spoken-style text cues, not recordings of copyrighted clips.', 'keys');
+exhibit(45,5,'TAKE ONE','POSTCARD DISPENSER','A random meme thought to go','postcard','Dispense a surprise postcard with a short Hong Kong meme-style line. Each card is a small souvenir of the exhibition.', 'postcard');
+exhibit(51,5,'TAKE IT HOME','SOUVENIR SHOP','Keep the joke close','shop','Browse the imagined exhibition shop: keycap keyrings, postcards and small objects inspired by Hong Kong internet culture.', 'shop');
+label('MEME HONG KONG',48,3.3,6.88,5,.48,40,'#171717','#fafaf8');
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let hovered=null;
+const roomData=[{x:0,n:'01 / INCONGRUITY',s:'When expectations collide'},{x:16,n:'02 / RELIEF',s:'Humour as a release'},{x:32,n:'03 / SOCIAL IDENTITY & BELONGING',s:'Shared references, shared laughter'},{x:48,n:'04 / MEME WORKSHOP',s:'Interactive installations & souvenirs'}];
+function roomAt(){let x=camera.position.x;return roomData.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a)}
+function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function modal(title,body,kicker='INTERACTIVE EXHIBIT',buttons=[]){document.querySelector('#mtitle').textContent=title;document.querySelector('#mbody').textContent=body;document.querySelector('#mkicker').textContent=kicker;const a=document.querySelector('#mactions');a.innerHTML='';buttons.forEach(b=>{const el=document.createElement('button');el.className='modal-action '+(b.secondary?'secondary':'');el.textContent=b.label;el.onclick=b.fn;a.append(el)});document.querySelector('#modal').classList.add('open')}
+document.querySelector('#close').onclick=()=>document.querySelector('#modal').classList.remove('open');
+let audioCtx;function beep(freq=440,dur=.18,type='sine'){audioCtx??=new (window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur)}
+const lines=['食屎啦你','痴線㗎？','笑咗出聲','頂唔順啦','係咁先啦','講多次？','好尷尬呀','我明我明'];
+function interact(o){const d=o.userData;if(!d?.id)return;const actions={
+sound:()=>modal('Collective laughter','Press play to hear a small soundscape. Imagine the room filling with individual reactions until laughter becomes collective.','SOUND INSTALLATION',[{label:'Play laughter tones',fn:()=>{[0,1,2,3,4].forEach((v)=>setTimeout(()=>beep(260+Math.random()*420,.32,'triangle'),v*230));toast('A little shared laughter.')}},{label:'Close',secondary:true,fn:()=>document.querySelector('#modal').classList.remove('open')}]),
+booth:()=>modal('Key yourself on the meme','Choose a caption for your imaginary meme portrait. This demo keeps everything in your browser and does not take or upload a photograph.','PHOTO BOOTH',[{label:'Generate a caption',fn:()=>{const line=lines[Math.floor(Math.random()*lines.length)];document.querySelector('#mbody').textContent='Your meme caption:「'+line+'」 — Strike a pose and own the moment.';beep(600,.15)}},{label:'Close',secondary:true,fn:()=>document.querySelector('#modal').classList.remove('open')}]),
+keys:()=>modal('Meme sound keycaps','Each key produces a different playful tone paired with a Cantonese meme phrase.','SOUND OBJECT',[{label:'食屎啦你',fn:()=>{beep(220,.3,'sawtooth');toast('食屎啦你')}},{label:'痴線㗎？',fn:()=>{beep(520,.2,'square');toast('痴線㗎？')}},{label:'笑咗出聲',fn:()=>{beep(740,.24,'triangle');toast('笑咗出聲')}}]),
+postcard:()=>modal('Your random postcard','A little line from the city’s meme vocabulary.','POSTCARD DISPENSER',[{label:'Dispense a card',fn:()=>{const line=lines[Math.floor(Math.random()*lines.length)];document.querySelector('#mbody').textContent='「'+line+'」\n\nMEME HONG KONG · A souvenir of shared laughter.';beep(680,.15)}},{label:'Close',secondary:true,fn:()=>document.querySelector('#modal').classList.remove('open')}]),
+shop:()=>modal('Exhibition souvenir shop','A concept shop for small objects that carry the joke beyond the gallery.','SOUVENIR SHOP',[{label:'Browse keycap keyrings',fn:()=>toast('Keycap keyrings · Concept item')},{label:'Browse meme postcards',fn:()=>toast('Random meme postcards · Concept item')}])
+};if(actions[d.id])actions[d.id]();else modal(d.title,d.desc,d.tag,[{label:'Close',fn:()=>document.querySelector('#modal').classList.remove('open')}])}
+let locked=false;const keys={};document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&locked)document.exitPointerLock()});document.addEventListener('keyup',e=>keys[e.code]=false);
+renderer.domElement.addEventListener('click',()=>{if(document.querySelector('#intro').classList.contains('hidden')&&!document.querySelector('#modal').classList.contains('open')&&!locked)renderer.domElement.requestPointerLock()});
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;document.querySelector('#prompt').classList.toggle('show',!locked&&!document.querySelector('#intro').classList.contains('hidden')===false)});
+let yaw=0,pitch=0;document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.002;pitch-=e.movementY*.002;pitch=Math.max(-1.1,Math.min(1.1,pitch));camera.rotation.set(pitch,yaw,0,'YXZ')});
+document.querySelector('#enter').onclick=()=>{document.querySelector('#intro').classList.add('hidden');document.querySelector('#hud').style.display='flex';document.querySelector('#controls').style.display='block';document.querySelector('#crosshair').style.display='block';renderer.domElement.requestPointerLock();toast('Welcome. Move with W A S D and click an exhibit.')};
+document.querySelectorAll('#mobile button').forEach(b=>{b.addEventListener('touchstart',e=>{e.preventDefault();keys[b.dataset.move]=true});b.addEventListener('touchend',()=>keys[b.dataset.move]=false)});
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const speed=locked?4.3:0;let move=new THREE.Vector3();if(keys.KeyW||keys.forward)move.add(forward);if(keys.KeyS||keys.back)move.sub(forward);if(keys.KeyD||keys.right)move.add(right);if(keys.KeyA||keys.left)move.sub(right);if(move.length())camera.position.addScaledVector(move.normalize(),speed*dt);
+camera.position.x=THREE.MathUtils.clamp(camera.position.x,-5.8,53.8);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-5.8,5.8);camera.position.y=1.65;
+const r=roomAt();document.querySelector('#roomname').textContent=r.n;document.querySelector('#roomsub').textContent=r.s;
+ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactives,false);hovered=hits.length?hits[0].object:null;document.querySelector('#prompt').classList.toggle('show',!!hovered&&!locked);if(hovered&&locked)document.querySelector('#prompt').textContent='CLICK TO EXPLORE';
+renderer.render(scene,camera)}
+renderer.domElement.addEventListener('mousedown',e=>{if(e.button!==0||!locked)return;ray.setFromCamera(new THREE.Vector2(0,0),camera);const h=ray.intersectObjects(interactives,false);if(h.length)interact(h[0].object)});
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+animate();
+</script>
+</body></html>
