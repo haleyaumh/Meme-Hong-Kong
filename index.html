@@ -133,22 +133,22 @@ function photo(url,x,y,z,w,h,caption){cube(x,y,z,w+.22,h+.22,.12,white);cube(x,y
 function exhibit(x,z,title,tag,subtitle,id,description,action){const frame=cube(x,2.15,z,3.6,2.6,.18,white);frame.userData={id,title,tag,description,action};cube(x,2.15,z+.1,3.43,2.43,.035,plaster);textPlane(tag,x-1.55,2.98,z+.13,3.1,.22,20,'#888','#f8f7f3');textPlane(title,x-1.55,2.37,z+.13,3.1,.5,48,'#171717','#f8f7f3');textPlane(subtitle,x-1.55,1.85,z+.13,3.1,.2,17,'#666','#f8f7f3');interactives.push(frame);return frame}
 function panelText(txt,x,y,z,w=4,size=22){textPlane(txt,x,y,z,w,.22,size,'#555','#faf9f6')}
 // ZONE 1 — Incongruity
-exhibit(-3,-5.65,'OLD IMAGE / NEW JOKE','SOURCE MATERIAL','A familiar image, remixed','source','An ordinary photograph can outlive its original context. Repeated, captioned and recirculated, it becomes a shared visual reference. The humour often comes from the unexpected gap between the original moment and its new use.');
-exhibit(3,-5.65,'THE TWIST','INCONGRUITY','Expectation meets absurdity','twist','Incongruity theory suggests that humour can emerge when a punchline breaks the pattern we expected. A meme compresses that surprise into one instantly readable image.');
-photo('https://media1.tenor.com/m/cmLdzBkqQnEAAAAd/jacky-cheung-eat-shit.gif',-3,2.05,-5.48,2.15,1.12,'旺角卡門 · 食屎啦你');
-photo('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85',3,2.05,-5.48,2.15,1.12,'OLD MEDIA / NEW CONTEXT');
+exhibit(-2.2,-5.65,'OLD IMAGE / NEW JOKE','SOURCE MATERIAL','A familiar image, remixed','source','An ordinary photograph can outlive its original context. Repeated, captioned and recirculated, it becomes a shared visual reference. The humour often comes from the unexpected gap between the original moment and its new use.');
+exhibit(2.2,-5.65,'THE TWIST','INCONGRUITY','Expectation meets absurdity','twist','Incongruity theory suggests that humour can emerge when a punchline breaks the pattern we expected. A meme compresses that surprise into one instantly readable image.');
+photo('https://media1.tenor.com/m/cmLdzBkqQnEAAAAd/jacky-cheung-eat-shit.gif',-5.4,2.05,-5.48,2.15,1.12,'旺角卡門 · 食屎啦你');
+photo('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85',5.4,2.05,-5.48,2.15,1.12,'OLD MEDIA / NEW CONTEXT');
 panelText('A serious scene can become a comic reaction image when it is moved into a new conversation.',0,.72,-5.48,7,19);
 // ZONE 2 — Relief
-exhibit(15,-5.65,'LAUGH IT OFF','RELIEF','A small release from tension','release','A meme can turn awkwardness, frustration or embarrassment into something shareable. Laughing at the situation — or at ourselves — can make a difficult feeling feel lighter.');
-exhibit(21,-5.65,'I THOUGHT IT WAS JUST ME','RECOGNITION','The comfort of being understood','recognition','When a meme describes an experience we thought was private, recognition itself becomes funny. The laugh says: I know exactly what you mean.');
-photo('https://images.unsplash.com/photo-1513415564515-763d91423bdd?auto=format&fit=crop&w=900&q=85',15,2.05,-5.48,2.15,1.12,'EVERYDAY FRUSTRATIONS');
-photo('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85',21,2.05,-5.48,2.15,1.12,'A MOMENT OF RECOGNITION');
+exhibit(15.8,-5.65,'LAUGH IT OFF','RELIEF','A small release from tension','release','A meme can turn awkwardness, frustration or embarrassment into something shareable. Laughing at the situation — or at ourselves — can make a difficult feeling feel lighter.');
+exhibit(20.2,-5.65,'I THOUGHT IT WAS JUST ME','RECOGNITION','The comfort of being understood','recognition','When a meme describes an experience we thought was private, recognition itself becomes funny. The laugh says: I know exactly what you mean.');
+photo('https://images.unsplash.com/photo-1513415564515-763d91423bdd?auto=format&fit=crop&w=900&q=85',12.6,2.05,-5.48,2.15,1.12,'EVERYDAY FRUSTRATIONS');
+photo('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85',23.4,2.05,-5.48,2.15,1.12,'A MOMENT OF RECOGNITION');
 const laugh=exhibit(18,4.7,'COLLECTIVE LAUGHTER','SOUND INSTALLATION','Listen, join in, pass it on','crowd','A room of individual reactions becomes a shared atmosphere. Try the sound installation and hear how laughter changes when it is experienced together.','sound');
 // ZONE 3 — Social identity and belonging
-exhibit(33,-5.65,'YOU HAD TO BE THERE','SHARED MEMORY','References that need a backstory','memory','Some memes rely on local television, celebrities, public moments, slang or a particular generation’s memories. Knowing the reference makes the joke feel like an invitation.');
-exhibit(39,-5.65,'WHO GETS THE JOKE?','IN-GROUP LANGUAGE','Belonging and exclusion','insider','Memes can create belonging, but they can also exclude. If you do not recognise the person, phrase or event, the humour may remain opaque. This room asks who is included in the laughter.');
-photo('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85',33,2.05,-5.48,2.15,1.12,'SHARED PLACES / SHARED MEMORY');
-photo('https://images.unsplash.com/photo-1517457373958-b7adeed7ff49?auto=format&fit=crop&w=900&q=85',39,2.05,-5.48,2.15,1.12,'A LANGUAGE OF OUR OWN');
+exhibit(33.8,-5.65,'YOU HAD TO BE THERE','SHARED MEMORY','References that need a backstory','memory','Some memes rely on local television, celebrities, public moments, slang or a particular generation’s memories. Knowing the reference makes the joke feel like an invitation.');
+exhibit(38.2,-5.65,'WHO GETS THE JOKE?','IN-GROUP LANGUAGE','Belonging and exclusion','insider','Memes can create belonging, but they can also exclude. If you do not recognise the person, phrase or event, the humour may remain opaque. This room asks who is included in the laughter.');
+photo('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85',30.6,2.05,-5.48,2.15,1.12,'SHARED PLACES / SHARED MEMORY');
+photo('https://images.unsplash.com/photo-1517457373958-b7adeed7ff49?auto=format&fit=crop&w=900&q=85',41.4,2.05,-5.48,2.15,1.12,'A LANGUAGE OF OUR OWN');
 const identity=exhibit(36,4.7,'A HONG KONG MOOD','COLLECTIVE IDENTITY','Humour as cultural shorthand','identity','A meme can become a shorthand for shared frustrations, affection and everyday life. It does not represent everyone, but it can reveal how a community sees itself.');
 // ZONE 4 — Interactive workshop
 function sign(txt,x,y,z,w=3,size=28){textPlane(txt,x,y,z,w,.28,size,'#171717','#faf9f6','center')}
