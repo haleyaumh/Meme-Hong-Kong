@@ -64,7 +64,7 @@ h1{font:600 clamp(48px,8vw,112px)/.92 'Space Grotesk';letter-spacing:-.075em;mar
  <div class="intro-art"><div class="art-grid"><div class="art-tile"><small>01 / INCONGRUITY</small><b>WAIT.<br>WHAT?</b></div><div class="art-tile"><small>02 / RELIEF</small><b>LAUGH<br>IT OFF.</b></div><div class="art-tile"><small>03 / BELONGING</small><b>YOU HAD<br>TO BE THERE.</b></div><div class="art-tile"><small>HK / INTERNET CULTURE</small><b>同我<br>笑啦。</b></div></div></div>
 </section>
 <div id="hud"><div class="hudbox"><div id="roomname">WELCOME</div><div id="roomsub">Explore at your own pace</div></div></div>
-<div id="controls">W A S D&nbsp; MOVE<br>MOUSE&nbsp; LOOK<br>CLICK&nbsp; INTERACT<br>ESC&nbsp; RELEASE MOUSE</div>
+<div id="controls">W A S D&nbsp; MOVE<br>MOUSE&nbsp; LOOK (CLICK TO CAPTURE)<br>E / CLICK&nbsp; INTERACT<br>ESC&nbsp; RELEASE MOUSE</div>
 <div id="crosshair"></div><div id="prompt">CLICK TO EXPLORE</div>
 <div id="modal"><div class="modal-card"><button class="close" id="close">×</button><div class="modal-kicker" id="mkicker">INTERACTIVE EXHIBIT</div><h2 id="mtitle">Exhibit title</h2><p id="mbody"></p><div id="mactions"></div></div></div>
 <div id="toast"></div>
@@ -100,7 +100,7 @@ const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 const white=mat(0xffffff),wall=mat(0xfafaf8),floor=mat(0xe9e9e5),dark=mat(0x191919),grey=mat(0xd8d8d3),glass=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.2,metalness:.1});
 function box(x,y,z,w,h,d,m=white){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
 function label(text,x,y,z,w=3,h=.6,size=72,color='#171717',bg='#ffffff'){const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=color;g.font='600 '+size+'px Space Grotesk, Arial';g.textBaseline='middle';g.fillText(text,45,130);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));mesh.position.set(x,y,z);scene.add(mesh);return mesh}
-function panel(x,z,title,tag,sub,rotation=0){box(x,2,z,.08,3.2,.12,dark);const p=box(x,2,z-.08,2.8,2.2,.12,white);p.rotation.y=rotation;label(tag,x-1.15,2.82,z-.16,2.3,.25,25,'#888','#fff');label(title,x-1.15,2.25,z-.16,2.3,.62,60,'#171717','#fff');label(sub,x-1.15,1.72,z-.16,2.3,.24,22,'#666','#fff');return p}
+function panel(x,z,title,tag,sub,rotation=0){box(x,2,z,.08,3.2,.12,dark);const p=box(x,2,z-.08,2.8,2.2,.12,white);p.rotation.y=rotation;label(tag,x-1.15,2.82,z+.16,2.3,.25,25,'#888','#fff');label(title,x-1.15,2.25,z+.16,2.3,.62,60,'#171717','#fff');label(sub,x-1.15,1.72,z+.16,2.3,.24,22,'#666','#fff');return p}
 function room(x,title,num,desc){box(x,0,0,14,.18,14,floor);box(x,4,0,14,.18,14,white);box(x,2,-7,14,4,.18,wall);label(num+' / '+title.toUpperCase(),x-5.8,3.3,6.88,5,.48,34,'#171717','#fafaf8');label(desc,x-5.8,2.8,6.87,5,.25,18,'#777','#fafaf8');}
 function exhibit(x,z,title,tag,sub,id,desc,action){const base=box(x,1.5,z,2.8,2.25,.16,white);base.userData={id,title,tag,desc,action};const border=box(x,1.5,z+.10,2.92,2.37,.035,grey);border.userData=base.userData;label(tag,x-1.15,2.35,z+.13,2.3,.22,22,'#777','#fff');label(title,x-1.15,1.78,z+.13,2.3,.56,53,'#171717','#fff');label(sub,x-1.15,1.22,z+.13,2.3,.2,17,'#555','#fff');interactives.push(base,border);return base}
 const interactives=[];
@@ -109,9 +109,24 @@ room(16,'Relief','02','Turning tension into laughter');
 room(32,'Social identity & belonging','03','The joke that brings us together');
 room(48,'Meme workshop','04','Make, hear and take a piece of the culture');
 /* open connecting thresholds */
-for(const x of [8,24,40]){box(x,1.9,0,.2,3.8,14,wall);box(x,1.9,-4.8,.22,3.8,4.4,wall);box(x,1.9,4.8,.22,3.8,4.4,wall)}
+for(const x of [8,24,40]){
+  // Short side returns frame a wide, unobstructed doorway.
+  box(x,1.9,-5.9,.22,3.8,2.2,wall);
+  box(x,1.9,5.9,.22,3.8,2.2,wall);
+  box(x,0,0,2.15,.18,3.8,floor);
+}
 // architectural light strips
 for(let x of [0,16,32,48]){box(x,3.88,0,5,.05,.05,mat(0xffffff));const l=new THREE.PointLight(0xffffff,7,12);l.position.set(x,3.5,0);scene.add(l)}
+
+const textureLoader=new THREE.TextureLoader();
+function photoFrame(url,x,y,z,w,h,caption){
+  const frame=box(x,y,z,w+.14,h+.14,.09,dark);
+  const tex=textureLoader.load(url,()=>{},undefined,()=>{});
+  tex.colorSpace=THREE.SRGBColorSpace;
+  const photo=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));
+  photo.position.set(x,y,z+.06);scene.add(photo);
+  label(caption,x-w/2,y-h/2-.22,z+.08,w,.18,15,'#555','#fff');
+}
 // room 1
 exhibit(-3, -6,'OLD IMAGE / NEW JOKE','SOURCE MATERIAL','A familiar image, remixed','source','An ordinary photograph can outlive its original context. Repeated, captioned and recirculated, it becomes a shared visual reference. The humour often comes from the unexpected gap between the original moment and its new use.');
 exhibit(3,-6,'THE TWIST','INCONGRUITY','Expectation meets absurdity','twist','Incongruity theory suggests that humour can emerge when a punchline breaks the pattern we expected. A meme compresses that surprise into one instantly readable image.');
@@ -124,6 +139,11 @@ exhibit(16,5,'COLLECTIVE LAUGHTER','SOUND INSTALLATION','Listen, join in, pass i
 exhibit(29,-6,'YOU HAD TO BE THERE','SHARED MEMORY','References that need a backstory','memory','Some memes rely on local television, celebrities, public moments, slang or a particular generation’s memories. Knowing the reference makes the joke feel like an invitation.');
 exhibit(35,-6,'IN THE KNOW','IN-GROUP LANGUAGE','Who gets the joke?','insider','Memes can create belonging, but they can also exclude. If you do not recognise the person, phrase or event, the humour may remain opaque. This room asks who is included in the laughter.');
 exhibit(32,5,'A HONG KONG MOOD','COLLECTIVE IDENTITY','Humour as cultural shorthand','identity','A meme can become a shorthand for shared frustrations, affection and everyday life. It does not represent everyone, but it can reveal how a community sees itself.');
+// Archival-image displays: original meme imagery and contextual Hong Kong street photography.
+photoFrame('https://media1.tenor.com/m/cmLdzBkqQnEAAAAd/jacky-cheung-eat-shit.gif',0,2.05,-6.78,2.1,1.18,'旺角卡門 · 食屎啦你');
+photoFrame('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=85',16,2.05,-6.78,2.1,1.18,'HONG KONG · EVERYDAY SCENES');
+photoFrame('https://images.unsplash.com/photo-1513415564515-763d91423bdd?auto=format&fit=crop&w=900&q=85',32,2.05,-6.78,2.1,1.18,'SHARED PLACES / SHARED MEMORY');
+photoFrame('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85',48,2.05,-6.78,2.1,1.18,'THE MEME WORKSHOP');
 // workshop installations
 function stand(x,z,w,d){box(x,.55,z,w,1.1,d,white);box(x,.08,z,w+.1,.12,d+.1,dark)}
 exhibit(45,-5,'KEY YOURSELF','MEME PHOTO BOOTH','Step into a familiar scene','booth','Choose a meme mood, pose for the camera and make a playful portrait. This demo uses a local preview rather than uploading or storing your image.', 'booth');
@@ -146,14 +166,23 @@ keys:()=>modal('Meme sound keycaps','Each key produces a different playful tone 
 postcard:()=>modal('Your random postcard','A little line from the city’s meme vocabulary.','POSTCARD DISPENSER',[{label:'Dispense a card',fn:()=>{const line=lines[Math.floor(Math.random()*lines.length)];document.querySelector('#mbody').textContent='「'+line+'」\n\nMEME HONG KONG · A souvenir of shared laughter.';beep(680,.15)}},{label:'Close',secondary:true,fn:()=>document.querySelector('#modal').classList.remove('open')}]),
 shop:()=>modal('Exhibition souvenir shop','A concept shop for small objects that carry the joke beyond the gallery.','SOUVENIR SHOP',[{label:'Browse keycap keyrings',fn:()=>toast('Keycap keyrings · Concept item')},{label:'Browse meme postcards',fn:()=>toast('Random meme postcards · Concept item')}])
 };if(actions[d.id])actions[d.id]();else modal(d.title,d.desc,d.tag,[{label:'Close',fn:()=>document.querySelector('#modal').classList.remove('open')}])}
-let locked=false;const keys={};document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Escape'&&locked)document.exitPointerLock()});document.addEventListener('keyup',e=>keys[e.code]=false);
-renderer.domElement.addEventListener('click',()=>{if(document.querySelector('#intro').classList.contains('hidden')&&!document.querySelector('#modal').classList.contains('open')&&!locked)renderer.domElement.requestPointerLock()});
+let locked=false;const keys={};document.addEventListener('keydown',e=>{
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
+  keys[e.code]=true;
+  if(e.code==='Escape'&&locked)document.exitPointerLock();
+  if((e.code==='KeyE'||e.code==='Enter')&&hovered&&!document.querySelector('#modal').classList.contains('open'))interact(hovered);
+});document.addEventListener('keyup',e=>keys[e.code]=false);
+renderer.domElement.addEventListener('click',()=>{
+  if(document.querySelector('#intro').classList.contains('hidden')&&!document.querySelector('#modal').classList.contains('open')&&!locked){
+    renderer.domElement.requestPointerLock();
+  }
+});
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;document.querySelector('#prompt').classList.toggle('show',!locked&&!document.querySelector('#intro').classList.contains('hidden')===false)});
 let yaw=0,pitch=0;document.addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.002;pitch-=e.movementY*.002;pitch=Math.max(-1.1,Math.min(1.1,pitch));camera.rotation.set(pitch,yaw,0,'YXZ')});
-document.querySelector('#enter').onclick=()=>{document.querySelector('#intro').classList.add('hidden');document.querySelector('#hud').style.display='flex';document.querySelector('#controls').style.display='block';document.querySelector('#crosshair').style.display='block';renderer.domElement.requestPointerLock();toast('Welcome. Move with W A S D and click an exhibit.')};
+document.querySelector('#enter').onclick=()=>{document.querySelector('#intro').classList.add('hidden');document.querySelector('#hud').style.display='flex';document.querySelector('#controls').style.display='block';document.querySelector('#crosshair').style.display='block';renderer.domElement.requestPointerLock();toast('WASD to move · Mouse to look · E or click an exhibit')};
 document.querySelectorAll('#mobile button').forEach(b=>{b.addEventListener('touchstart',e=>{e.preventDefault();keys[b.dataset.move]=true});b.addEventListener('touchend',()=>keys[b.dataset.move]=false)});
 const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const speed=locked?4.3:0;let move=new THREE.Vector3();if(keys.KeyW||keys.forward)move.add(forward);if(keys.KeyS||keys.back)move.sub(forward);if(keys.KeyD||keys.right)move.add(right);if(keys.KeyA||keys.left)move.sub(right);if(move.length())camera.position.addScaledVector(move.normalize(),speed*dt);
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));const speed=4.3;let move=new THREE.Vector3();if(keys.KeyW||keys.forward)move.add(forward);if(keys.KeyS||keys.back)move.sub(forward);if(keys.KeyD||keys.right)move.add(right);if(keys.KeyA||keys.left)move.sub(right);if(move.length())camera.position.addScaledVector(move.normalize(),speed*dt);
 camera.position.x=THREE.MathUtils.clamp(camera.position.x,-5.8,53.8);camera.position.z=THREE.MathUtils.clamp(camera.position.z,-5.8,5.8);camera.position.y=1.65;
 const r=roomAt();document.querySelector('#roomname').textContent=r.n;document.querySelector('#roomsub').textContent=r.s;
 ray.setFromCamera(new THREE.Vector2(0,0),camera);const hits=ray.intersectObjects(interactives,false);hovered=hits.length?hits[0].object:null;document.querySelector('#prompt').classList.toggle('show',!!hovered&&!locked);if(hovered&&locked)document.querySelector('#prompt').textContent='CLICK TO EXPLORE';
