@@ -48,6 +48,12 @@ h1{font:600 clamp(48px,8vw,112px)/.92 'Space Grotesk';letter-spacing:-.075em;mar
 #mobile{display:none;position:fixed;z-index:6;bottom:18px;right:18px;gap:8px}
 #mobile button{width:48px;height:48px;border:1px solid #ddd;background:#fff;border-radius:50%;font-size:18px}
 @media(max-width:700px){#intro{grid-template-columns:1fr;padding:10vw 8vw;overflow:auto} .intro-art{height:180px}.topbar{padding:0 18px}.topmeta{display:none}#controls{display:none!important}#hud{left:12px;bottom:12px}#mobile{display:flex}h1{font-size:56px}}
+
+#error-screen{display:none;position:fixed;z-index:30;inset:0;background:#f7f7f4;color:#171717;padding:12vh 10vw;font-family:'DM Sans',sans-serif}
+#error-screen.show{display:block}
+#error-screen h2{font:600 clamp(30px,5vw,54px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.05em;max-width:720px}
+#error-screen p{max-width:680px;line-height:1.7;color:#555}
+#error-detail{font:12px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#777;max-width:800px}
 </style>
 </head>
 <body>
@@ -63,9 +69,27 @@ h1{font:600 clamp(48px,8vw,112px)/.92 'Space Grotesk';letter-spacing:-.075em;mar
 <div id="modal"><div class="modal-card"><button class="close" id="close">×</button><div class="modal-kicker" id="mkicker">INTERACTIVE EXHIBIT</div><h2 id="mtitle">Exhibit title</h2><p id="mbody"></p><div id="mactions"></div></div></div>
 <div id="toast"></div>
 <div id="mobile"><button data-move="forward">↑</button><button data-move="left">←</button><button data-move="back">↓</button><button data-move="right">→</button></div>
+<section id="error-screen"><div class="kicker">MEME HONG KONG · DISPLAY RECOVERY</div><h2>The 3D gallery could not start.</h2><p>Your browser has opened the exhibition page, but the interactive display failed to initialise. Try refreshing the page or opening it in the latest Chrome, Edge or Firefox with hardware acceleration enabled.</p><p>If it still fails, send me the error message below and I can target the exact problem.</p><div id="error-detail"></div></section>
+<script>
+(function(){
+  function showProblem(message){
+    var panel=document.getElementById('error-screen');
+    var detail=document.getElementById('error-detail');
+    if(panel){panel.classList.add('show');if(detail)detail.textContent=String(message||'Unknown startup error');}
+  }
+  window.addEventListener('error',function(e){showProblem(e.message||'A script failed to load.');});
+  window.addEventListener('unhandledrejection',function(e){showProblem(e.reason&&e.reason.message||e.reason||'A module failed to load.');});
+  window.setTimeout(function(){
+    if(!window.__memeGalleryReady && !document.getElementById('error-screen').classList.contains('show')){
+      showProblem('The 3D module did not finish loading. Check that your network allows cdn.jsdelivr.net.');
+    }
+  },12000);
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
+window.__memeGalleryReady=true;
 const mount=document.querySelector('#scene');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xf2f2ef);scene.fog=new THREE.Fog(0xf2f2ef,22,62);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.65,8);
