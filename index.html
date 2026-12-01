@@ -93,16 +93,16 @@ window.__memeGalleryReady=true;
 const mount=document.querySelector('#scene');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xf2f2ef);scene.fog=new THREE.Fog(0xf2f2ef,22,62);
 const camera=new THREE.PerspectiveCamera(72,innerWidth/innerHeight,.1,100);camera.position.set(0,1.65,8);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;mount.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0xb9b9b3,2));
-const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-8,12,8);key.castShadow=true;scene.add(key);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.9;mount.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0xb9b9b3,1.15));
+const key=new THREE.DirectionalLight(0xffffff,1.35);key.position.set(-8,12,8);key.castShadow=true;scene.add(key);
 const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 const white=mat(0xffffff),wall=mat(0xfafaf8),floor=mat(0xe9e9e5),dark=mat(0x191919),grey=mat(0xd8d8d3),glass=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.2,metalness:.1});
 function box(x,y,z,w,h,d,m=white){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
 function label(text,x,y,z,w=3,h=.6,size=72,color='#171717',bg='#ffffff'){const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=color;g.font='600 '+size+'px Space Grotesk, Arial';g.textBaseline='middle';g.fillText(text,45,130);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}));mesh.position.set(x,y,z);scene.add(mesh);return mesh}
 function panel(x,z,title,tag,sub,rotation=0){box(x,2,z,.08,3.2,.12,dark);const p=box(x,2,z-.08,2.8,2.2,.12,white);p.rotation.y=rotation;label(tag,x-1.15,2.82,z-.16,2.3,.25,25,'#888','#fff');label(title,x-1.15,2.25,z-.16,2.3,.62,60,'#171717','#fff');label(sub,x-1.15,1.72,z-.16,2.3,.24,22,'#666','#fff');return p}
 function room(x,title,num,desc){box(x,0,0,14,.18,14,floor);box(x,4,0,14,.18,14,white);box(x,2,-7,14,4,.18,wall);label(num+' / '+title.toUpperCase(),x-5.8,3.3,6.88,5,.48,34,'#171717','#fafaf8');label(desc,x-5.8,2.8,6.87,5,.25,18,'#777','#fafaf8');}
-function exhibit(x,z,title,tag,sub,id,desc,action){const base=box(x,1.5,z,2.8,2.25,.16,white);base.userData={id,title,tag,desc,action};const border=box(x,1.5,z-.1,2.92,2.37,.035,grey);border.userData=base.userData;label(tag,x-1.15,2.35,z-.13,2.3,.22,22,'#888','#fff');label(title,x-1.15,1.78,z-.13,2.3,.56,53,'#171717','#fff');label(sub,x-1.15,1.22,z-.13,2.3,.2,17,'#666','#fff');interactives.push(base,border);return base}
+function exhibit(x,z,title,tag,sub,id,desc,action){const base=box(x,1.5,z,2.8,2.25,.16,white);base.userData={id,title,tag,desc,action};const border=box(x,1.5,z+.10,2.92,2.37,.035,grey);border.userData=base.userData;label(tag,x-1.15,2.35,z+.13,2.3,.22,22,'#777','#fff');label(title,x-1.15,1.78,z+.13,2.3,.56,53,'#171717','#fff');label(sub,x-1.15,1.22,z+.13,2.3,.2,17,'#555','#fff');interactives.push(base,border);return base}
 const interactives=[];
 room(0,'Incongruity','01','When two unrelated ideas collide');
 room(16,'Relief','02','Turning tension into laughter');
@@ -111,7 +111,7 @@ room(48,'Meme workshop','04','Make, hear and take a piece of the culture');
 /* open connecting thresholds */
 for(const x of [8,24,40]){box(x,1.9,0,.2,3.8,14,wall);box(x,1.9,-4.8,.22,3.8,4.4,wall);box(x,1.9,4.8,.22,3.8,4.4,wall)}
 // architectural light strips
-for(let x of [0,16,32,48]){box(x,3.88,0,5,.05,.05,mat(0xffffff));const l=new THREE.PointLight(0xffffff,18,12);l.position.set(x,3.5,0);scene.add(l)}
+for(let x of [0,16,32,48]){box(x,3.88,0,5,.05,.05,mat(0xffffff));const l=new THREE.PointLight(0xffffff,7,12);l.position.set(x,3.5,0);scene.add(l)}
 // room 1
 exhibit(-3, -6,'OLD IMAGE / NEW JOKE','SOURCE MATERIAL','A familiar image, remixed','source','An ordinary photograph can outlive its original context. Repeated, captioned and recirculated, it becomes a shared visual reference. The humour often comes from the unexpected gap between the original moment and its new use.');
 exhibit(3,-6,'THE TWIST','INCONGRUITY','Expectation meets absurdity','twist','Incongruity theory suggests that humour can emerge when a punchline breaks the pattern we expected. A meme compresses that surprise into one instantly readable image.');
